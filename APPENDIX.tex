@@ -1,3 +1,4 @@
+
 \begin{appendices}
 \chapter{List of Symbols and Abbrevations}
 
@@ -530,6 +531,489 @@ print("=" * 120)
 print()
 print("Results saved as:", filename)
 \end{lstlisting}
+
+\clearpage
+\clearpage
+\thispagestyle{empty}
+\null
+\newpage
+
+\chapter{Python Code Used for Resistance Prediction}
+\label{app:npl_resistance_calculator}
+
+The following Python program was developed to automate the prediction of the calm-water resistance of the proposed vessel using the National Physical Laboratory (NPL) series of round-bilge. The program accepts multiple loading conditions (waterlines) and target speeds, interpolates static wetted surface areas and 19 fourth-order residuary resistance polynomial curves, computes full-scale frictional resistance via the ITTC-1957 correlation line with a roughness allowance, and exports the tabulated results to a CSV file alongside comparative resistance--speed plots.
+
+\begin{lstlisting}[language=Python,
+    caption={Python program for predicting ship resistance using the NPL series},
+    label={lst:npl_resistance_calculator}]
+import math
+import csv
+import matplotlib.pyplot as plt
+
+
+# ============================================================
+# 1. INPUT SECTION
+# ============================================================
+
+TOTAL_WATERLINES = int(input("PLEASE ENTER TOTAL WATERLINES : "))
+TOTAL_SPEEDS = int(input("PLEASE ENTER TOTAL SPEED : "))
+
+SPEED = []
+
+for i in range(TOTAL_SPEEDS):
+    SPEED.append(float(input("PLEASE ENTER SPEED IN KNOTS : ")))
+
+WATERLINES = []
+
+for i in range(TOTAL_WATERLINES):
+
+    print("\nWATERLINE", i + 1)
+
+    LWL = float(input("PLEASE ENTER LWL : "))
+    BWL = float(input("PLEASE ENTER BWL : "))
+    DISP = float(input("PLEASE ENTER DISPLACEMENT : "))
+
+    WATERLINES.append([LWL, BWL, DISP])
+
+
+# ============================================================
+# 2. NPL WETTED AREA DATA
+# ============================================================
+
+M_VALUE = [
+    round(6.4 + 0.1 * i, 1)
+    for i in range(20)
+]
+
+WA_REST = [
+    1.67, 1.4, 1.2, 1, 0.98,
+    0.96, 0.94, 0.92, 0.91, 0.89,
+    0.88, 0.858, 0.845, 0.837, 0.826,
+    0.819, 0.808, 0.795, 0.785, 0.78
+]
+
+
+# ============================================================
+# 3. VOLUME FROUDE NUMBER DATA
+# ============================================================
+
+FV_VALUE = [
+    round(0.8 + 0.1 * i, 1)
+    for i in range(19)
+]
+
+
+# ============================================================
+# 4. ORIGINAL 19 POLYNOMIAL EQUATIONS
+# ============================================================
+
+POLYNOMIALS = [
+
+    [0.005469318428, -0.162119006360, 1.795152186260,
+     -8.807560190688, 16.252291950109],
+
+    [-0.114890862019, 3.373940261757, -37.040846189944,
+     180.180483945313, -327.554684910681],
+
+    [0.002671106421, -0.077462086352, 0.840730748911,
+     -4.073709813876, 7.631594259411],
+
+    [0.013553523844, -0.401473243867, 4.449129519403,
+     -21.91908222945, 40.81690947425],
+
+    [-0.02860668402527, 0.8613912390549, -9.698342717401,
+     48.29361394147, -89.29326161508],
+
+    [0.00997294582239159, -0.309724559280733,
+     3.60465065870373, -18.7409788468658,
+     37.2336610916072],
+
+    [0.03004752008141, -0.8726171905119,
+     9.495863195023, -46.01724189842,
+     84.41331315242],
+
+    [0.007782796878117, -0.2453734364701,
+     2.902788990793, -15.38135428056,
+     31.35678124104],
+
+    [0.02825178694695, -0.8352623844979,
+     9.263994188670, -45.79892767239,
+     85.78344641134],
+
+    [0.035859555731987, -1.06041686395432,
+     11.7530776482936, -57.9808195765422,
+     108.068070661638],
+
+    [-0.10916351207907, 3.2139631968109,
+     -35.375774671137, 172.41688751685,
+     -313.29830089441],
+
+    [0.135442092927063, -3.99519729209926,
+     44.1042669227176, -216.097377408461,
+     397.239295034036],
+
+    [-0.006294910598, 0.252520273830,
+     -3.524021159257, 20.733211942790,
+     -43.429504585511],
+
+    [-0.0139377751, 0.506750855,
+     -6.56809490, 36.3892684,
+     -72.7023318],
+
+    [-0.07603046336379, 2.223055154721649,
+     -24.30787303274815, 117.6723571133125,
+     -212.0268651426359],
+
+    [0.03554640209428491, -1.070014690267175,
+     12.06953322366671, -60.57745672334516,
+     114.8663543317473],
+
+    [-0.0006013966478554, 0.016290341179428,
+     -0.14235832714503, 0.28588509228269,
+     1.4149392374001],
+
+    [0.029202524920758, -0.874690050977078,
+     9.81737335499832, -49.0520509242175,
+     92.8164872250027],
+
+    [-0.0249975975836213, 0.755223930291201,
+     -8.52328405821024, 42.4689235055472,
+     -78.0404377676093]
+]
+
+
+# ============================================================
+# 5. INTERPOLATION / EXTRAPOLATION FUNCTION
+# ============================================================
+
+def linear_interpolation(x, x_values, y_values):
+
+    if x <= x_values[0]:
+        i = 0
+
+    elif x >= x_values[-1]:
+        i = len(x_values) - 2
+
+    else:
+        for i in range(len(x_values) - 1):
+
+            if x_values[i] <= x <= x_values[i + 1]:
+                break
+
+    return (
+        y_values[i]
+        + (x - x_values[i])
+        / (x_values[i + 1] - x_values[i])
+        * (y_values[i + 1] - y_values[i])
+    )
+
+
+# ============================================================
+# 6. POLYNOMIAL CALCULATION
+# ============================================================
+
+def calculate_polynomial(M, coefficients):
+
+    a, b, c, d, e = coefficients
+
+    return (
+        a * M**4
+        + b * M**3
+        + c * M**2
+        + d * M
+        + e
+    )
+
+
+# ============================================================
+# 7. RESIDUARY RESISTANCE COEFFICIENT
+# ============================================================
+
+def calculate_residuary_coefficient(M, VOL_FN):
+
+    CURVE_VALUES = []
+
+    for coefficients in POLYNOMIALS:
+
+        VALUE = calculate_polynomial(M, coefficients)
+
+        CURVE_VALUES.append(VALUE)
+
+    R_RD = linear_interpolation(
+        VOL_FN,
+        FV_VALUE,
+        CURVE_VALUES
+    )
+
+    return R_RD
+
+
+# ============================================================
+# 8. MAIN RESISTANCE CALCULATION
+# ============================================================
+
+FINAL_RESISTANCE = []
+
+for particulars in WATERLINES:
+
+    LWL, BWL, DISP = particulars
+
+    M_ACTUAL = (1.0083 * LWL) / DISP**(1/3)
+
+    # Boundary-clamped M value
+    M_USED = max(6.4, min(8.3, M_ACTUAL))
+
+    # Wetted surface area coefficient
+    WSA = linear_interpolation(
+        M_USED,
+        M_VALUE,
+        WA_REST
+    )
+
+    WETTED_SA = WSA * (LWL / 2.54)**2
+
+    WATERLINE_RESISTANCE = []
+
+    for SPEED_KN in SPEED:
+
+        VELOCITY = SPEED_KN * 0.5148
+
+        VOL_FN = (
+            0.165 * SPEED_KN
+        ) / DISP**(1/6)
+
+        # Residuary resistance
+        R_RD3 = calculate_residuary_coefficient(
+            M_USED,
+            VOL_FN
+        )
+
+        RESIDUARY_RESISTANCE = R_RD3 * DISP
+
+        # Reynolds number
+        REYNOLD_NUM = (
+            VELOCITY * LWL / 1.18831
+        ) * 10**6
+
+        # Friction coefficient
+        FRICTION_COEFF = (
+            0.075 /
+            (math.log10(REYNOLD_NUM) - 2)**2
+        )
+        FRICTION_COEFF += 0.0005
+
+        # Frictional resistance
+        FRICTION_RESISTANCE = (
+            0.5
+            * FRICTION_COEFF
+            * 1025.9
+            * WETTED_SA
+            * VELOCITY**2
+        ) / 1000
+
+        # Total resistance
+        TOTAL_RESISTANCE = (
+            RESIDUARY_RESISTANCE
+            + FRICTION_RESISTANCE
+        )
+
+        WATERLINE_RESISTANCE.append(TOTAL_RESISTANCE)
+
+    FINAL_RESISTANCE.append(WATERLINE_RESISTANCE)
+
+
+# ============================================================
+# 9. FINAL RESISTANCE TABLE
+# ============================================================
+
+print("\n")
+print("=" * 100)
+print("TOTAL RESISTANCE TABLE (kN)")
+print("=" * 100)
+
+HEADER = f"{'SPEED (kn)':>12}"
+
+for i in range(TOTAL_WATERLINES):
+    HEADER += f"{'WL ' + str(i+1):>15}"
+
+print(HEADER)
+print("-" * 100)
+
+for j in range(TOTAL_SPEEDS):
+
+    LINE = f"{SPEED[j]:12.1f}"
+
+    for i in range(TOTAL_WATERLINES):
+
+        LINE += f"{FINAL_RESISTANCE[i][j]:15.3f}"
+
+    print(LINE)
+
+print("=" * 100)
+
+
+# ============================================================
+# 10. CSV FILE GENERATION
+# ============================================================
+
+CSV_FILENAME = "NPL_Resistance_Results.csv"
+
+with open(CSV_FILENAME, mode="w", newline="", 
+            encoding="utf-8") as file:
+
+    writer = csv.writer(file)
+
+    # CSV heading
+    HEADER = ["SPEED (kn)"]
+
+    for i in range(TOTAL_WATERLINES):
+        HEADER.append(f"WL {i+1} (kN)")
+
+    writer.writerow(HEADER)
+
+    # CSV resistance values
+    for j in range(TOTAL_SPEEDS):
+
+        ROW = [SPEED[j]]
+
+        for i in range(TOTAL_WATERLINES):
+            ROW.append(round(FINAL_RESISTANCE[i][j], 3))
+
+        writer.writerow(ROW)
+
+print("\nCSV FILE CREATED SUCCESSFULLY!")
+print("FILE NAME:", CSV_FILENAME)
+
+
+# ============================================================
+# 11. ONE GRAPH FOR ALL WATERLINES
+# ============================================================
+
+plt.figure(figsize=(11, 7))
+
+for i in range(TOTAL_WATERLINES):
+
+    plt.plot(
+        SPEED,
+        FINAL_RESISTANCE[i],
+        marker='o',
+        linewidth=2,
+        markersize=6,
+        label=f"Waterline {i+1}"
+    )
+
+plt.xlabel("Ship Speed (knots)", fontsize=12)
+plt.ylabel("Total Resistance (kN)", fontsize=12)
+
+plt.title(
+    "Total Resistance vs Speed for All Waterlines",
+    fontsize=14
+)
+
+plt.grid(True, linestyle='--', alpha=0.6)
+
+plt.legend(title="Waterlines")
+
+plt.tight_layout()
+plt.show()
+
+\end{lstlisting}
+
+
+
+
+\chapter{Github Repository and Digital Resources}
+
+This appendix provides digital access to the complete source documentation, numerical models, and supporting engineering files for the academic project \textbf{Design of Next Generation Corvette}. To ensure complete transparency, reproducibility, and ease of reference, the entire project workspace has been maintained in an online digital repository. 
+
+\vspace{\baselineskip}\par\noindent This repository serves as a comprehensive archive that contains all source files for all LaTeX reports, technical figures in the chapters, detailed appendices, CAD engineering drawings, calculation spreadsheets, Python code snippets, and 3D model structures developed throughout the various stages of this design study. Reviewers, evaluators, and future researchers may utilize this archive to inspect raw data, verify hydrostatic calculations, examine line plans, or recompile the report documentation.
+
+\vspace{\baselineskip}\par\noindent Furthermore, the repository documents the structured progression of the vessel design methodology—ranging from parent-hull selection using the NPL Series and offset generation to advanced 3D surface modeling, hydrostatic analysis, and general arrangement planning. By archiving the raw calculation spreadsheets, Python scripts, and CAD drawings alongside the compiled LaTeX chapters, this digital appendix bridges the gap between theoretical naval architecture formulations and practical engineering execution, providing complete traceability for every phase of the corvette's development.
+
+\section*{Accessing the Online Repository}
+
+\begin{minipage}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{APPENDIX/GITHUB QR.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.68\textwidth}
+        \raggedright
+        \textit{To view, clone, or download the complete project files and digital reference material online, please scan the QR code below using a smartphone camera or a QR code reader}.
+    \end{minipage}
+
+\section*{Project Overview}
+This document contains the academic project materials for \textbf{Design of Next Generation Corvette}. It brings together the LaTeX report source files, chapter-wise figures, appendices, engineering drawings, calculation files, and hull-model files used in the project.
+
+\vspace{\baselineskip} \par \noindent The repository is intended to provide a digital reference for the project documentation and its supporting material.
+
+\section*{README File}
+\begin{center}
+\begin{tabular}{lp{10cm}}
+\toprule
+\textbf{Item} & \textbf{Details} \\
+\midrule
+\textbf{Project Title} & Design of Next Generation Corvette \\
+\textbf{Student Name} & Karri Praharsha \\
+\textbf{Roll Number} & 21523019 \\
+\textbf{Programme} & B.Tech. Naval Architecture and Ship Building (NA\&SB) \\
+\textbf{Department} & Department of Ship Technology \\
+\textbf{Institution} & Cochin University of Science and Technology (CUSAT) \\
+\textbf{Academic Year} & 2026--27 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Repository Contents}
+The repository is organized into the following folders and files:
+
+
+\section*{Folder and File Description}
+\begin{itemize}
+    \item \textbf{\texttt{main.tex}}: The main LaTeX source file used to compile and organize the report.
+    \item \textbf{\texttt{FRONT PAGE.tex}} and \textbf{\texttt{FRONTPAGE.tex}}: LaTeX source files associated with the report's front page.
+    \item \textbf{\texttt{DRAWINGS.tex}}: LaTeX source file associated with the drawings section.
+    \item \textbf{\texttt{APPENDIX.tex}}: LaTeX source file used to include the appendix in the report.
+    \item \textbf{\texttt{DIMENSIONS PYTHON CODE.tex}}: LaTeX source file associated with the dimensions\\ Python code material.
+    \item \textbf{\texttt{reference.bib}}: BibTeX bibliography file containing references cited in the LaTeX report.
+    \item \textbf{\texttt{APPENDIX/}}: PDF material from the appendix, including Bonjean model, hydrostatics model, and line-plan model.
+    \item \textbf{\texttt{CHAPTER 1/}}: Contains the Chapter 1 PDF and supporting figures/images.
+    \item \textbf{\texttt{CHAPTER 2/}}: Contains supporting figures and images used in Chapter 2 (vessel systems, arrangements, project background).
+    \item \textbf{\texttt{CHAPTER 3/}}: Contains figures and images used in Chapter 3 (hull geometry, NPL Series information, offsets, lines-plan views, Rhino/Maxsurf model images, hydrostatic results).
+    \item \textbf{\texttt{DRAWINGS/}}: Contains drawings and supporting material for the project.
+\end{itemize}
+
+\section*{Project Work}
+The project documentation and supporting files cover the design study of a next-generation corvette. The repository includes chapter materials and associated figures, with technical hull-form and drawing-related resources organized in the relevant folders.
+
+\vspace{\baselineskip} \par \noindent The hull-geometry material includes the use of the NPL Series as a basis for parent-hull selection and offset development, preparation of hull lines-plan drawings, three-dimensional hull modeling, and hydrostatic-related results, as documented in the project files.
+
+\section*{Software and Tools}
+The project files indicate the use of the following tools and file formats:
+\begin{itemize}
+    \item \textbf{LaTeX} --- report preparation and compilation.
+    \item \textbf{AutoCAD} --- engineering drawings (DWG and plotted PDF files).
+    \item \textbf{Rhinoceros (Rhino)} --- 3D hull modeling (3DM and IGES files).
+    \item \textbf{Maxsurf} --- hull modeling and hydrostatic-related work (MSD and output files).
+    \item \textbf{Microsoft Excel} --- calculation and offset workbooks (XLSX files).
+    \item \textbf{Python} --- dimensions/code-related material.
+\end{itemize}
+
+\section*{Accessing the Project}
+Browse the folders in this repository to access the report source, chapter material, figures, appendices, and drawing/model files.
+
+\section*{Academic Information}
+\begin{itemize}
+    \item \textbf{Student:} Karri Praharsha
+    \item \textbf{Roll Number:} 21523019
+    \item \textbf{Programme:} B.Tech. Naval Architecture and Ship Building (NA\&SB)
+    \item \textbf{Department:} Department of Ship Technology
+    \item \textbf{Institution:} Cochin University of Science and Technology (CUSAT)
+    \item \textbf{Academic Year:} 2023--27
+\end{itemize}
+
+\section*{Academic Use}
+This repository is provided for academic documentation, reference, and project evaluation. Please refer to the report and its bibliography for the sources used in the project.
 
 
 \end{appendices}

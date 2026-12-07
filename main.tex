@@ -24,6 +24,15 @@
 \usepackage{wrapfig}
 \usepackage{rotating}
 \usepackage{xcolor}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
 \usepackage[hidelinks]{hyperref}
 
 
@@ -65,7 +74,11 @@
 \begin{document}
 
 \pagenumbering{roman}
-
+\clearpage
+\clearpage
+\thispagestyle{empty}
+\null
+\newpage
 
 \tableofcontents
 
@@ -78,7 +91,6 @@
 
 
 \pagenumbering{arabic}
-
 
 %----------------------CHAPTER 1 BEGINS---------------------------------------------
 \clearpage
@@ -478,7 +490,7 @@ Sickbay, isolation room and first aid facility \\
 \midrule
 
 Type &
-CODAD \\
+CODAG \\
 
 Propulsion &
 Twin-shaft configuration \\
@@ -611,8 +623,8 @@ conditions up to Sea State 6 \\
        \item \textbf{Secondary Role :}Maritime Security, Coastal Defence, Convoy Escort, Search \& Rescue, and Humanitarian Assistance \& Disaster Relief (HADR).
    \end{enumerate}
     \section{Payload Selection}
-    The Payload Selection Approach is a "bottom-up" engineering methodology designed specifically for warships, which are fundamentally weight- and volume-driven platforms rather than cargo-driven ones. Instead of guessing the size of the hull first and trying to fit equipment in it, this approach begins with the payload of the core mission payload—cataloging the exact weights, physical dimensions, power draws, and operational space requirements of all tactical systems (such as vertical launch missile cells, main guns, radar suites, sonar arrays, and aviation facilities). Once the combat system envelope is established, secondary requirements are built around it, calculating the necessary propulsion plant, electrical power generation, fuel and fresh water reserves for target endurance, and accommodation for the crew. \vspace{\baselineskip} \par.\noindent By aggregating these payload and support demands, naval architects calculate the total required structural displacement and internal volume. From this bottom-line volumetric requirement, the principal hull dimensions—length, beam, depth, and draft—are derived using hydrostatic and hydrodynamic equations. This ensures that the finalized hull is neither under-sized, which would compromise combat effectiveness and stability, nor over-sized, which would unnecessarily inflate construction costs, hydrodynamic resistance, and radar cross-section. Ultimately, the payload approach creates a tightly integrated, customized warship where every meter of hull space directly serves an operational purpose.
-    \subsection{Main Deck Naval Artillery}The main gun on a warship serves as its primary medium-caliber kinetic weapon system, mounted on the forward deck to provide automated rapid-fire support against surface ships, low-altitude aerial threats, and shore targets. Directed by the ship's fire-control radar, it balances kinetic firepower with multi-domain versatility.
+    The Payload Selection Approach is a "bottom-up" engineering methodology designed specifically for warships, which are fundamentally weight- and volume-driven platforms rather than cargo-driven ones. Instead of guessing the size of the hull first and trying to fit equipment in it, this approach begins with the payload of the core mission payload cataloging the exact weights, physical dimensions, power draws, and operational space requirements of all tactical systems (such as vertical launch missile cells, main guns, radar suites, sonar arrays, and aviation facilities). Once the combat system envelope is established, secondary requirements are built around it, calculating the necessary propulsion plant, electrical power generation, fuel and fresh water reserves for target endurance, and accommodation for the crew. \vspace{\baselineskip} \par\noindent By aggregating these payload and support demands, naval architects calculate the total required structural displacement and internal volume. From this bottom line volumetric requirement, the principal hull dimensions length, beam, depth, and draft—are derived using hydrostatic and hydrodynamic equations. This ensures that the finalized hull is neither under-sized, which would compromise combat effectiveness and stability, nor over sized, which would unnecessarily inflate construction costs, hydrodynamic resistance, and radar cross section. Ultimately, the payload approach creates a tightly integrated, customized warship where every meter of hull space directly serves an operational purpose.
+    \subsection{Main Deck Naval Artillery}The main gun on a warship serves as its primary medium-caliber kinetic weapon system, mounted on the forward deck to provide automated rapid fire support against surface ships, low-altitude aerial threats, and shore targets. Directed by the ship's fire control radar, it balances kinetic firepower with multi domain versatility.
     \vspace{\baselineskip}\par\noindent
     OTO Melara 76/62 mm Super Rapid is the ideal selection for a corvette because it delivers an exceptional balance of low weight, extreme rate of fire, and multi-role versatility without overloading the hull's displacement. 
     
@@ -625,7 +637,7 @@ conditions up to Sea State 6 \\
         \label{fig:placeholder}
     \end{figure}
     \subsection{Anti-Surface Warfare (ASuW) Missile System} 
-    Anti-Surface Warfare (ASuW) systems serve as a warship's primary offensive strike weapon, designed to neutralize hostile surface combatants, heavily armored fleet formations, and strategic coastal land targets at beyond-visual-range (BVR) distances. Modern naval ASuW relies on long-range cruise missiles launched from vertical launch system (VLS) cells or deck-mounted angled canisters, guided by active radar seekers, satellite navigation, and mid-course data links to execute precision sea-skimming attacks.
+    Anti-Surface Warfare (ASuW) systems serve as a warship's primary offensive strike weapon, designed to neutralize hostile surface combatants, heavily armored fleet formations, and strategic coastal land targets at beyond-visual range (BVR) distances. Modern naval ASuW relies on long-range cruise missiles launched from vertical launch system (VLS) cells or deck-mounted angled canisters, guided by active radar seekers, satellite navigation, and mid course data links to execute precision sea-skimming attacks.
     \begin{figure}[htbp]
         \centering
         \includegraphics[width=0.5\linewidth]{CHAPTER 2/Brahmos Quad Launching System.png}
@@ -635,15 +647,15 @@ conditions up to Sea State 6 \\
     \par\noindent The BrahMos supersonic cruise missile is the premier choice for corvette's primary ASuW capability because its unmatched Mach 2.8 to Mach 3.0 speed and sea-skimming trajectory leave target ships with virtually zero reaction time, making defense interception practically impossible. By opting for an 8-cell Universal Vertical Launch System (UVLS) integrated flush into the forward deck, we preserve the ship's low Radar Cross-Section (RCS) while avoiding the exposed weight and drag of traditional inclined deck launchers.
 
     \subsection{Surface-to-Air Missile (SAM) System}
-    Naval Surface-to-Air Missile (SAM) systems serve as a warship's primary defensive shield against airborne threats, including high-speed anti-ship sea-skimmer missiles, strike aircraft, helicopters, and unmanned aerial vehicles (UAVs). Modern naval SAM systems rely on vertical launch systems (VLS) for rapid $360^{\circ}$ coverage, using active radar homing seekers and mid-course guidance to track and destroy incoming threats before they reach the ship's outer defense perimeter.
+    Naval Surface-to-Air Missile (SAM) systems serve as a warship's primary defensive shield against airborne threats, including high speed anti-ship sea skimmer missiles, strike aircraft, helicopters, and unmanned aerial vehicles (UAVs). Modern naval SAM systems rely on vertical launch systems (VLS) for rapid $360^{\circ}$ coverage, using active radar homing seekers and mid-course guidance to track and destroy incoming threats before they reach the ship's outer defense perimeter.
     \begin{figure}[htbp]
         \centering
         \includegraphics[width=0.5\linewidth]{CHAPTER 2/VL-SRSAM Vertical Launch Test for Naval Surface Defence.png}
         \caption{VL-SRSAM Vertical Launch Test for Naval Surface Defence \cite{ani2024vlshorads}}
         \label{fig:placeholder}
     \end{figure}
-    \par\noindent The indigenous VL-SRSAM is the most suitable air-defence system for our stealth corvette because its compact vertical-launch design provides true $360^{\circ}$ rapid-reaction coverage against high-speed sea-skimming anti-ship missiles without the mechanical slew delays or blind spots associated with older trainable arm launchers. Using a 16-cell canisterized VLS module integrated flush into the superstructure, it eliminates topside structural weight, protects the missiles from harsh marine environments, and preserves the low Radar Cross-Section (RCS).
-    \subsection{Close-In Weapon System (CIWS)} A Close-In Weapon System (CIWS) acts as a warship's final point-defense line of kinetic protection against fast-approaching threats that have penetrated the outer envelope of the SAM missile. Typically featuring fully automated, high-rate-of-fire rotary cannons slaved to dedicated radar and optronic trackers, a CIWS detects, locks onto, and destroys incoming sea-skimming anti-ship missiles, low-flying aircraft, guided munitions, and hostile drone swarms at close range (1 to 4 km) using a dense wall of high-explosive or armor-piercing artillery.
+    \par\noindent The indigenous VL-SRSAM is the most suitable air defense system for our stealth corvette because its compact vertical-launch design provides true $360^{\circ}$ rapid-reaction coverage against high-speed sea skimming anti-ship missiles without the mechanical slew delays or blind spots associated with older trainable arm launchers. Using a 16-cell canisterized VLS module integrated flush into the superstructure, it eliminates topside structural weight, protects the missiles from harsh marine environments, and preserves the low Radar Cross-Section (RCS).
+    \subsection{Close-In Weapon System (CIWS)} A Close-In Weapon System (CIWS) acts as a warship's final point-defense line of kinetic protection against fast-approaching threats that have penetrated the outer envelope of the SAM missile. Typically featuring fully automated, high rate of fire rotary cannons slaved to dedicated radar and optronic trackers, a CIWS detects, locks onto, and destroys incoming sea skimming anti-ship missiles, low-flying aircraft, guided munitions, and hostile drone swarms at close range (1 to 4 km) using a dense wall of high-explosive or armor-piercing artillery.
     \begin{figure}
         \centering
         \includegraphics[width=0.5\linewidth]{CHAPTER 2/AK-630M 30mm Close-In Weapon System (CIWS.png}
@@ -658,9 +670,9 @@ conditions up to Sea State 6 \\
         \caption{TAL Shyena Launch System \cite{kattoch2020torpedoes}}
         \label{fig:TAL SHYENA IMAGE}
     \end{figure}
-    \par\noindent The indigenous TAL Shyena is considered suitable for our corvette's primary ASW requirement because    of its compact size, relatively low weight, and ability to operate at considerable underwater depths. The torpedo has a diameter of 324 mm, a length of approximately 2.752 m, and a warhead weight of approximately 220 kg. It is electrically propelled using a seawater-activated battery and can attain a maximum speed of approximately 33 knots, with an endurance of approximately 6 minutes. The system has an operating depth of up to 450 m, allowing it to engage submarines operating in a wide range of underwater conditions.
+    \par\noindent The indigenous TAL Shyena is considered suitable for our corvette's primary ASW requirement because    of its compact size, relatively low weight, and ability to operate at considerable underwater depths. The torpedo has a diameter of 324 mm, a length of approximately 2.752 m, and a warhead weight of approximately 220 kg. It is electrically propelled using a seawater activated battery and can attain a maximum speed of approximately 33 knots, with an endurance of approximately 6 minutes. The system has an operating depth of up to 450 m, allowing it to engage submarines operating in a wide range of underwater conditions.
     \subsection{Modular Multi-Role Mission Bay}
-    A midship mission bay is a dedicated, reconfigurable internal space positioned at the ship's center of gravity, designed to accommodate modular equipment, auxiliary craft, and specialist payloads. Featuring overhead davits, internal crane tracks, and hydraulic side-launch doors, it enables the safe deployment and recovery of Rigid-Hull Inflatable Boats (RHIBs), Unmanned Surface Vessels (USVs), and Autonomous Underwater Vehicles (AUVs) while protecting them from severe weather.
+    A midship mission bay is a dedicated, reconfigurable internal space positioned at the ship's center of gravity, designed to accommodate modular equipment, auxiliary craft, and specialist payloads. Featuring overhead davits, internal crane tracks, and hydraulic side launch doors, it enables the safe deployment and recovery of Rigid-Hull Inflatable Boats (RHIBs), Unmanned Surface Vessels (USVs) and Autonomous Underwater Vehicles (AUVs) while protecting them from severe weather.
     \begin{figure}
         \centering
         \includegraphics[width=0.5\linewidth]{CHAPTER 2/Mission Bay Handling System.png}
@@ -670,16 +682,16 @@ conditions up to Sea State 6 \\
     \subsection{Primary Surveillance Radar}
     The primary surveillance radar serves as the ship's main multi-function electronic "eye," providing continuous 3D air and surface tracking, target classification, and weapons guidance.
     
-    \par\noindent Operating in the S-band, modern naval Active Electronically Scanned Array (AESA) systems use multiple fixed solid-state antenna panels to sweep $360^{\circ}$ electronically without moving parts, simultaneously detecting high-altitude strike aircraft, low-observable sea-skimming anti-ship missiles, and surface vessels.
+    \par\noindent Operating in the S-band, modern naval Active Electronically Scanned Array (AESA) systems use multiple fixed solid state antenna panels to sweep $360^{\circ}$ electronically without moving parts, simultaneously detecting high altitude strike aircraft, low observable sea skimming anti-ship missiles, and surface vessels.
     \begin{figure}[htbp]
         \centering
         \includegraphics[width=0.5\linewidth]{CHAPTER 2/MF-STAR Multi-Function AESA Surveillance Radar.jpg}
         \caption{EL/M-2248 MF-STAR Multi-Function AESA Surveillance Radar \cite{namu_m2248}}
         \label{fig:placeholder}
     \end{figure}
-   \vspace{\baselineskip}\par\noindent The EL/M-2248 MF-STAR is the ideal choice for primary surveillance on our corvette because its scalable, 4-panel fixed AESA architecture provides continuous 360-degree tracking and instantaneous multi-beam guidance for air-defense missiles without mechanical rotation delays. In its compact corvette configuration (weighing roughly 3.3 tons), it fits comfortably on the main mast, minimizing top-weight while delivering detection ranges out to 250 km for aircraft and over 25 km against fast, low-RCS sea-skimmers.
-   \subsection{Secondary Underwater Surveillance (Sonar)}The primary subsurface surveillance suite on a surface combatant relies on a Hull-Mounted Sonar (HMS) housed in a bulbous bow dome beneath the waterline. It operates in dual active and passive modes to transmit low-to medium frequency acoustic pulses through the water column, listening for echo returns to detect submerged submarines, incoming torpedoes, and underwater obstacles in both shallow littoral waters and deep ocean environments.
-   \par\noindent The indigenous is the most suitable underwater sensor for our corvette because its advanced digital processing and adaptive beam-forming algorithms give it exceptional active/passive tracking range against quiet conventional submarines in noisy, high-clutter Indian Ocean waters. Developed by NPOL/DRDO and manufactured by BEL, its compact transducer array fits neatly into our vessel's bow dome without causing excessive hydrodynamic drag or compromising high-speed performance.
+   \vspace{\baselineskip}\par\noindent The EL/M-2248 MF-STAR is the ideal choice for primary surveillance on our corvette because its scalable, 4-panel fixed AESA architecture provides continuous 360 degree tracking and instantaneous multi beam guidance for air-defense missiles without mechanical rotation delays. In its compact corvette configuration (weighing roughly 3.3 tons), it fits comfortably on the main mast, minimizing top-weight while delivering detection ranges out to 250 km for aircraft and over 25 km against fast, low-RCS sea-skimmers.
+   \subsection{Secondary Underwater Surveillance (Sonar)}The primary subsurface surveillance suite on a surface combatant relies on a Hull-Mounted Sonar (HMS) housed in a bulbous bow dome beneath the waterline. It operates in dual active and passive modes to transmit low- to medium frequency acoustic pulses through the water column, listening for echo returns to detect submerged submarines, incoming torpedoes, and underwater obstacles in both shallow littoral waters and deep ocean environments.
+   \par\noindent The indigenous is the most suitable underwater sensor for our corvette because its advanced digital processing and adaptive beam forming algorithms give it exceptional active/passive tracking range against quiet conventional submarines in noisy, high clutter Indian Ocean waters. Developed by NPOL/DRDO and manufactured by BEL, its compact transducer array fits neatly into our vessel's bow dome without causing excessive hydrodynamic drag or compromising high speed performance.
    \subsection{Soft-Kill Decoy System}A naval soft-kill decoy system serves as a warship's primary electronic countermeasure defense against incoming radar-guided anti-ship missiles. Rather than physically intercepting threats with kinetic artillery or surface-to-air missiles, it launches rocket-borne chaff cartridges that bloom into suspended, highly radar-reflective clouds.
    \begin{figure}
        \centering
@@ -687,7 +699,7 @@ conditions up to Sea State 6 \\
        \caption{Kavach Chaff Rocket Decoy System for Naval Electronic Defence. \cite{nextgenerationweapons_kavach}}
        \label{fig:placeholder}
    \end{figure}
-   \par\noindent The indigenous Kavach chaff decoy system is the most suitable soft-kill countermeasure for our 2,200-ton stealth corvette because its multi-layered defense capability operating in Long-Range Confusion, Medium Range Distraction, and Short-Range Seduction modes provides a comprehensive soft-kill shield against advanced sea-skimming anti-ship missile swarms.
+   \par\noindent The indigenous Kavach chaff decoy system is the most suitable soft-kill countermeasure for our 2,200-ton stealth corvette because its multi layered defense capability operating in Long-Range Confusion, Medium Range Distraction, and Short-Range Seduction modes provides a comprehensive soft kill shield against advanced sea-skimming anti-ship missile swarms.
    \section{Determination Of Principal Dimensions}To establish the preliminary length overall of the stealth corvette using the Payload-Driven Approach, a spatial allocation method is applied across the main weather deck. Rather than relying solely on empirical coefficients derived from historical ships, this method directly maps the functional footprint of every primary deck weapon, sensor mast, aviation facility, and operational clearance required along the ship's centerline.
    \subsection{Determination of Principal Length}The overall deck of the ship is divided into 3 main segments, they are:
    \begin{enumerate}[\alph*)]
@@ -711,7 +723,7 @@ conditions up to Sea State 6 \\
    \end{figure}
    \vspace{\baselineskip}\par\noindent The core driver for this beam constraint is the multi-role midship mission bay, which houses two Rigid-Hull Inflatable Boats (RHIBs), two Unmanned Underwater Vehicles (UUVs), and two Heavy Expeditionary Autonomous Underwater Vehicles (HEAUVs) alongside two dual-point hydraulic boat davits. To prevent operational congestion, allow rapid deployment during emergency board-and-search missions, and ensure that crew maintenance personnel can safely maneuver around parked systems.
   
-   \par\noindent Consequently, 13.48 m is established as the baseline preliminary beam (B) at the waterline. This beam dimension guaranties that the mission bay remains ungested while simultaneously ensuring an optimal Length-to-Beam ratio, which maintains good hydrodynamic efficiency, high-speed stability, and adequate metacentric height ($GM_{T}$).$$\textbf{B}_{pre} = 14m$$.
+  \vspace{\baselineskip}\par\noindent Consequently, 13.48 m is established as the baseline preliminary beam (B) at the waterline. This beam dimension guaranties that the mission bay remains ungested while simultaneously ensuring an optimal Length-to-Beam ratio, which maintains good hydrodynamic efficiency, high-speed stability, and adequate metacentric height ($GM_{T}$).$$\textbf{B}_{pre} = 14m$$.
    \section{Initial Complement Estimation}The total complement according to the OSR was given as 125, to accommodate a 10\% additional complement. An empirical approach is used for the initial estimate of the ships complement in various categories. The complement was drawn in officers and sailors. The margins and break up of the ship's crew is shown below. The initial estimate of the complement (N) is taken as 138. Compared to the graphs in the UCL Databook, the complement provided is less. This is mainly due to the inclusion of advanced equipment in modern ships. The number of complements and the distribution is shown in Table \ref{tab:complement}
 \begin{table}[htbp]
 \centering
@@ -796,11 +808,11 @@ ELLORA \cite{mod2007annualreport}& 1 & 1.00 \\
 \midrule
 \end{tabular}
 \end{table}
-Based on the calculated payload displacement, the required payload volume was determined. Typically, the payload density was assumed to be 0.9 $t/m^{3}$, and the total payload volume for the vessel was evaluated to be 394.4$m^3$.
-The volume of the underwater hull ($\nabla$) of the vessel is estimated using the product of the length between the perpendiculars (L), the width of the molded (B), the design draft (T) and the block coefficient ($C_B$). For corvette-sized combatants, the block coefficient typically ranges from 0.35 to 0.60. Adopting a design $C_B$ of 0.54, along with the principal dimensions of L=114 m, B=14 m and an assumed design draft of T=5.00 m, the preliminary design is adopted. 
+\vspace{\baselineskip}\par\noindent Based on the calculated payload displacement, the required payload volume was determined. Typically, the payload density was assumed to be 0.9 $t/m^{3}$, and the total payload volume for the vessel was evaluated to be 394.4$m^3$.
+The volume of the underwater hull ($\nabla$) of the vessel is estimated using the product of the length between the perpendiculars (L), the width of the molded (B), the design draft (T) and the block coefficient ($C_B$). For corvette-sized combatants, the block coefficient typically ranges from 0.35 to 0.60. By adopting a design $C_B$ of 0.54, along with the principal dimensions of L=114 m, B=14 m and an assumed design draft of T=5.00 m, the preliminary design is adopted. 
 
     
-The displacement volume is evaluated as follows:
+\vspace{\baselineskip}\par\noindent The displacement volume is evaluated as follows:
 \begin{equation}
 V_{\text{Estimated}} = L \times B \times T \times C_B
 \label{eq:estimated_volume}
@@ -3523,6 +3535,722 @@ With the hull geometry and hydrostatic characteristics established, the next cha
     \end{minipage}
 \end{figure}
 \clearpage
+\clearpage
+\thispagestyle{empty}
+\null
+\newpage
+%----------------------CHAPTER 4 BEGINS---------------------------------------------
+\clearpage
+\thispagestyle{empty}
+
+\begin{center}
+    \vspace*{\fill}
+
+ {\fontsize{16}{19} \selectfont \bfseries CHAPTER 4\par}
+    \vspace{0.6cm}
+ {\fontsize{16}{19} \selectfont \bfseries RESISTANCE\par}
+
+    \vspace*{\fill}
+\end{center}
+
+\clearpage
+\clearpage
+\thispagestyle{empty}
+\null
+\newpage
+
+
+\chapter{Resistance}
+
+\section{What is Ship Resistance?}
+When a ship moves through water, the surrounding fluid pushes against it. The resistance of the ship is simply the total opposing force that attempts to slow the vessel down. To keep the ship moving at a steady speed, the propulsion system (engine and propeller) must generate a forward thrust equal to this resistance.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\linewidth]{CHAPTER 4/Components of Ship Resistance (MR CFD).png}
+    \caption{Components of Ship Resistance (MR CFD) \cite{mrcfd_ship_hull_resistance}}
+    \label{fig:Components of Ship Resistance (MR CFD)}
+\end{figure}
+\vspace{\baselineskip}\par\noindent As shown in the breakdown above, this total drag comes from a few main sources:
+\begin{enumerate}[\alph*)]
+    \item \textbf{Frictional Resistance:} Water rubs against the underwater surface of the hull, creating drag. For most commercial ships moving at moderate speeds, this makes up the largest share of total resistance.
+    \item \textbf{Wave-Making Resistance:} As the bow pushes water aside, it creates waves along the hull and behind the stern. Generating these waves takes energy away from the ship, which we experience as drag.
+    \item \textbf{Air $\&$ Appendage Resistance:} Extra drag caused by wind hitting the superstructure above water, as well as underwater parts like the rudder, bilge keels, and propeller brackets.
+\end{enumerate} 
+\section{Why Do We Calculate Ship Resistance?} Predicting resistance accurately early in the design phase is essential for building an efficient and profitable ship. Specifically, it helps engineers:
+\begin{enumerate}[\alph*)]
+    \item \textbf{Select the Right Engine:} Knowing the resistance tells us the exact power needed to reach the target service speed. Overestimating leads to buying an overly expensive, heavy engine, while underestimating means the ship will never hit its promised speed.
+    \item \textbf{Save Fuel and Cut Emissions:} Even a small reduction in hull resistance lowers daily fuel consumption. This directly reduces operating costs and helps the vessel meet strict environmental standards (such as IMO's EEDI and CII ratings).
+    \item \textbf{Improve Hull Shape:} Resistance checks allow designers to test different bow shapes (like a bulbous bow) or stern lines to find the smoothest, lowest-drag form before cutting any steel.
+\end{enumerate}
+\section{Methods $\&$ Software for Resistance Prediction}
+\vspace{\baselineskip}\par\noindent Engineers typically use three main approaches to predict ship resistance, moving from quick estimates in the early design stages to detailed testing before construction.
+\subsection{Empirical $\&$ Statistical Methods}
+\begin{enumerate}[\alph*)]
+    \item \textbf{How it works:} These methods use mathematical formulas derived from decades of past ship tests. By inputting basic hull dimensions (length, beam, draft, and block coefficient), you can quickly estimate resistance.
+    \item \textbf{Common Methods:} Holtrop-Mennen (the industry standard for conventional displacement ships), Guldhammer-Harvald, and the Savitsky method (used for fast planing hulls).
+    \item \textbf{Best used for:} Early concept design when you need fast, reliable numbers without spending time on complex 3D modeling.
+\end{enumerate}
+
+\subsection{Computational Fluid Dynamics (CFD)}
+\begin{enumerate}[\alph*)]
+    \item \textbf{How it works:} CFD creates a "virtual towing tank" on a computer. The software divides the water and air around a 3D model of the hull into millions of tiny cells and solves fluid flow equations to calculate pressure, wave patterns, and friction.
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=1\linewidth]{CHAPTER 4/CFD Flow & Velocity Streamline Analysis.png}
+        \caption{CFD Flow $\&$ Velocity Streamline Analysis \cite{physixfactor_ship_hull_cfd}} 
+        \label{fig:CFD Flow & Velocity Streamline Analysis}
+    \end{figure}
+    \item \textbf{Popular Software:} STAR-CCM+, ANSYS Fluent, FINE/Marine (Cadence), Shipflow, and OpenFOAM (open-source).
+    \item \textbf{Best used for:} Optimizing hull shapes (such as tweaking a bulbous bow) and visualizing water flow in detail at full scale.
+\end{enumerate}
+\subsection{Physical Model Testing (Towing Tank)}
+\begin{enumerate}[\alph*)]
+    \item \textbf{How it works:} A scaled-down physical model of the ship (usually 3 to 7 meters long) is built out of wood, foam, or fiberglass and towed down a long indoor water basin by a moving carriage. Sensors on the carriage measure the exact pulling force required at different speeds, which is then scaled up to predict the full-sized ship's performance.
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.65\linewidth]{CHAPTER 4/Towing Tank Model Testing.png}
+        \caption{Towing Tank Model Testing \cite{wikipedia_ship_model_basin}} 
+        \label{fig:Towing Tank Model Testing}
+    \end{figure}
+    \item \textbf{Best used for:} Final design verification and contractual speed guarantees before building the actual ship.
+\end{enumerate}
+\section{Empirical $\&$ Statistical Methods}
+\subsection{Andersen}
+The Andersen $\&$ Guldhammer (1986) power prediction method has been updated from design
+diagrams developed over 9 years of compilation of Resistance data. In 1974 these were transformed
+into algebraic empirical formulae.
+\vspace{\baselineskip}\par\noindent The method is valid for merchant ship forms where Fn<0.33 and is based on a standard hull with
+corrections to the residuary Resistance coefficient for other B/T ratios, LCB correction, appendages
+and hull shape. There are also corrections for bulbous bows to include the wetted surface area of
+the bulb and an additional residuary Resistance coefficient increment.
+\vspace{\baselineskip}\par\noindent The results are for trials conditions, i.e., smooth hull and flat water, so it is suggested that an
+increase would be relevant for service operation. Ships when built tend to have a Resistance slightly
+lower than that predicted by this method, and this may cancel out a service allowance. The most
+accurate results are obtained for a ship in full load condition and without trim.
+\vspace{\baselineskip}\par\noindent The limitations on parameters are as follows:
+\begin{table}[h!]
+    \centering
+    \caption{Limitations on Parameters \cite{ucl_ship_design_data_book}}
+    \label{tab:limitations}
+    \begin{tabular}{>{\centering\arraybackslash}p{0.85\textwidth}}
+        \toprule
+        \textbf{Parameter Limitations} \\
+        \midrule
+        $Fn < 0.33$ \\
+        Merchant Ship Forms \\
+        Single / Twin Screw \\
+        U/V/Normal Bow and Stern Shapes \\
+        Full Load Condition (Ballast Condition and ships with considerable trim may yield less accurate results) \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+\subsection{BSRA - Sabit}
+
+This method is based on the regression analysis performed by Sabit (1971) on the British Ship Research Association (BSRA) resistance series for single-screw ocean-going merchant vessels and trawler forms. Instead of relying on manual chart interpolation from the original towing tank tests, Sabit developed straightforward mathematical equations that estimate residuary resistance directly from basic hull ratios.
+
+\vspace{\baselineskip}\par\noindent To maintain accuracy across different operating drafts, the method divides the calculations into three separate equations corresponding to \textbf{Deep} (full load), \textbf{Medium} (intermediate), and \textbf{Light} (ballast) loading conditions. Each equation is valid within specific geometric limits for the length-displacement ratio ($L/\nabla^{1/3}$), the width-to-draft ratio ($B_{wl}/T_{\text{mean}}$), the block coefficient ($C_b$), and the longitudinal center of buoyancy ($LCB$). The valid parameter ranges for each condition are summarized in Table~\ref{tab:loading_conditions}.
+\begin{table}
+    \centering
+    \caption{Parameter Ranges by Loading Condition \cite{ucl_ship_design_data_book}}
+    \label{tab:loading_conditions}
+    \begin{tabular}{ccc}
+        \toprule
+        \textbf{Min. Value} & \textbf{Parameter} & \textbf{Max. Value} \\
+        \midrule
+        \multicolumn{3}{c}{\textbf{DEEP}} \\
+        \midrule
+        4.232 & $L/\nabla^{1/3}$ & 6.36 \\
+        2.12  & $B_{wl}/T_{\text{mean}}$ & 3.96 \\
+        0.65  & $C_b$ & 0.8 \\
+        -2.0  & $LCB$ & 3.54 \\
+        \midrule
+        \multicolumn{3}{c}{\textbf{MEDIUM}} \\
+        \midrule
+        4.594 & $L/\nabla^{1/3}$ & 6.927 \\
+        2.62  & $B_{wl}/T_{\text{mean}}$ & 4.87 \\
+        0.623 & $C_b$ & 0.784 \\
+        -1.56 & $LCB$ & 3.96 \\
+        \midrule
+        \multicolumn{3}{c}{\textbf{LIGHT}} \\
+        \midrule
+        5.1   & $L/\nabla^{1/3}$ & 7.717 \\
+        3.44  & $B_{wl}/T_{\text{mean}}$ & 6.39 \\
+        0.592 & $C_b$ & 0.766 \\
+        -1.12 & $LCB$ & 4.35 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+\subsection{ Holtrop $\&$ Mennen}
+This is a power prediction method based on a regression analysis of a random model and full scale
+test data.
+\vspace{\baselineskip}\par\noindent This method allows for various appendages and bulbous bows and various transom configurations.
+The recommended parameter limits are given below. The parameters must fit into one of these data
+sets.
+\begin{table}[h!]
+    \centering
+    \caption{Parameter Limits by Ship Type (Holtrop--Mennen Method) \cite{ucl_ship_design_data_book}}
+    \label{tab:holtrop_limits}
+    \begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm} c cc cc cc}
+        \toprule
+        \textbf{Ship Type} & \textbf{$Fn$} & \multicolumn{2}{c}{\textbf{$C_p$}} & \multicolumn{2}{c}{\textbf{$L_{WL}/B_{WL}$}} & \multicolumn{2}{c}{\textbf{$B_{WL}/T_{\text{mean}}$}} \\
+        \cmidrule(lr){2-2} \cmidrule(lr){3-4} \cmidrule(lr){5-6} \cmidrule(lr){7-8}
+         & Max & Min & Max & Min & Max & Min & Max \\
+        \midrule
+        Tankers, Bulk Carriers & 0.24 & 0.73 & 0.85 & 5.1 & 7.1 & 2.4 & 3.2 \\
+        \addlinespace[4pt]
+        Trawlers, Coasters, Tugs & 0.38 & 0.55 & 0.65 & 3.9 & 6.3 & 2.1 & 3.0 \\
+        \addlinespace[4pt]
+        Container ships, Destroyer types & 0.45 & 0.55 & 0.67 & 6.0 & 9.5 & 3.0 & 4.0 \\
+        \addlinespace[4pt]
+        Cargo liners & 0.30 & 0.56 & 0.75 & 5.3 & 0.8 & 2.4 & 4.0 \\
+        \addlinespace[4pt]
+        Roll-on / roll-off ships, Car ferries & 0.35 & 0.53 & 0.67 & 5.3 & 8.0 & 3.2 & 4.0 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+\subsection{NPL Round Bilge} 
+This method, which was developed by Bailey (1976), is applicable to craft such as small patrol
+boats, small naval ships, or heavily loaded workloads. The series consists of 22 models. The method
+is dependent on linear interpolation of a number of graphs.
+\begin{table}[h!]
+    \centering
+    \caption{Parameter Limits (Continued)}
+    \label{tab:method_445_limits}
+    \begin{tabular}{c c c c c}
+        \toprule
+        \textbf{Min. Value} & & \textbf{Parameter} & & \textbf{Max. Value} \\
+        \midrule
+        3.33 & $<$ & $L_{WL}/B_{WL}$ & $<$ & 7.5 \\
+        0.5  & $<$ & $Fn_{\text{vol}}$ & $<$ & 3.3 \\
+        4.5  & $<$ & $\text{Circular } M$ & $<$ & 8.4 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% --- Section 4.4.6 Oortmerssen ---
+\subsection{Oortmerssen}
+
+Van Oortmerssen (1971) developed this mathematical model to predict ship resistance using statistical regression of towing tank data from NSMB (Netherlands Ship Model Basin) for small craft such as trawlers and tugs. The method is valid within the parameter limits listed in Table~\ref{tab:oortmerssen_limits}.
+
+\begin{table}[h!]
+    \centering
+    \caption{Parameter Limits for the Van Oortmerssen Method \cite{ucl_ship_design_data_book}}
+    \label{tab:oortmerssen_limits}
+    \begin{tabular}{c c c c c}
+        \toprule
+        \textbf{Min. Value} & & \textbf{Parameter} & & \textbf{Max. Value} \\
+        \midrule
+        0.5  & $<$ & $C_B$ & $<$ & 0.725 \\
+        3.0  & $<$ & $L_{WL}/B_{WL}$ & $<$ & 6.2 \\
+        1.9  & $<$ & $B_{WL}/T_{\text{mean}}$ & $<$ & 4.0 \\
+        $-8.0$ & $<$ & $LCB$ & $<$ & 2.8 \\
+        0.1  & $<$ & $Fn$ & $<$ & 0.5 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% --- Section 4.4.7 Series 60 ---
+\subsection{Series 60}
+
+Series 60 is based on towing tank tests of 62 single-screw merchant ship models conducted at the David Taylor Model Basin (DTMB) in the early 1950s. The residuary resistance coefficients for a standard 400-foot basic ship are calculated using a regression formula with coefficients established by Sabit (1972). The valid hull parameter limits for this method are given in Table~\ref{tab:series60_limits}.
+
+\begin{table}[h!]
+    \centering
+    \caption{Hull Parameter Limits for Series 60 \cite{ucl_ship_design_data_book}}
+    \label{tab:series60_limits}
+    \begin{tabular}{c c c c c}
+        \toprule
+        \textbf{Min. Value} & & \textbf{Parameter} & & \textbf{Max. Value} \\
+        \midrule
+        5.5   & $<$ & $L_{WL}/B_{WL}$ & $<$ & 8.5 \\
+        2.3   & $<$ & $B_{WL}/T_{\text{mean}}$ & $<$ & 3.5 \\
+        0.6   & $<$ & $C_B$ & $<$ & 0.8 \\
+        $-2.48$ & $<$ & $LCB$ & $<$ & 3.51 \\
+        9.013 & $<$ & $C_{r400}$ & $<$ & 25.688 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+\subsection{Series 64}
+
+Series 64 is an exploratory resistance series used to estimate the resistance of the bare-hull, based on 27 towing tank tests of frigate-type hulls with transom sterns published by Yeh (1965). It is particularly well-suited for slender naval hulls and the main hulls of trimarans. An option can be a correlation allowance ($C_A$) with the classical approach assuming a standard value of $0.0004$ for hulls operating in poor paint or fouling conditions. The valid hull parameter limits for this method are listed in Table~\ref{tab:series64_limits}.
+
+\begin{table}[h!]
+    \centering
+    \caption{Hull Parameter Limits for Series 64 \cite{ucl_ship_design_data_book}}
+    \label{tab:series64_limits}
+    \begin{tabular}{c c c c c}
+        \toprule
+        \textbf{Min. Value} & & \textbf{Parameter} & & \textbf{Max. Value} \\
+        \midrule
+        0.35 & $<$ & $C_B$ & $<$ & 0.55 \\
+        2.0  & $<$ & $B_{WL}/T_{\text{mean}}$ & $<$ & 4.0 \\
+        15   & $<$ & $\text{Displacement-length ratio}$ & $<$ & 55 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+\noindent The displacement--length ratio is defined as:
+\begin{equation}
+    15 < \frac{\Delta'}{(0.01 L')^3} < 55
+\end{equation}
+where:
+\begin{align}
+    \Delta' &= \frac{\Delta \times 1009.654}{\rho} \\
+    L' &= \frac{L_{WL}}{0.3048}
+\end{align}
+
+% --- Section 4.4.9 SSPA ---
+\subsection{SSPA}
+
+This regression-based method was developed by Sabit (1976) from the original SSPA graphical prediction charts, incorporating additional model tests to resolve earlier inconsistencies. The method uses a coefficient-based equation to estimate the residuary resistance coefficient, directly accounting for the corrections $B/T$ and $LCB$ within the base formula, while friction resistance is calculated using the ITTC-57 correlation line.
+
+\vspace{\baselineskip}\par\noindent As in the classical approach, a standard correlation allowance ($C_A$) of $0.0004$ is assumed for hulls operating under poor paint or fouling conditions, and the wetted surface area can be estimated using a built-in regression formula. Because the valid limits of the geometry of the hull depend on the block coefficient ($C_B$), the ranges of allowable parameters are grouped by $C_B$ in Table~\ref{tab:sspa_limits}.
+
+\begin{table}[h!]
+    \centering
+    \caption{Hull Parameter Limits Varying with $C_B$ (SSPA Method) \cite{ucl_ship_design_data_book}}
+    \label{tab:sspa_limits}
+    \begin{tabular}{cccc}
+        \toprule
+        \textbf{$C_B$} & \textbf{$L/\nabla^{1/3}$} & \textbf{$B/T$} & \textbf{$LCB$} \\
+        \midrule
+        0.525 & 5.63 to 6.89 & 2.1 to 3.0 & $-1.0$ to $-4.0$ \\
+        0.575 & 5.47 to 6.68 & 2.1 to 3.0 & $-0.5$ to $-3.5$ \\
+        0.625 & 5.32 to 6.50 & 2.2 to 2.8 & $\phantom{-}1.0$ to $-3.0$ \\
+        0.675 & 5.18 to 6.33 & 2.1 to 3.0 & $\phantom{-}0.0$ to $-2.0$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+\subsection{Takashiro}
+
+The Takashiro power prediction method is used for preliminary effective power estimates and is based on the 1941 Yamagata Resistance Chart. Originally, this graph provided the residual resistance values derived using the friction coefficient of Froude, along with corrections for $B/L$ and $B/T$.
+
+\vspace{\baselineskip}\par\noindent As vessels grew larger and hull forms evolved through the 1950s, the original chart became less accurate, prompting ongoing updates using newer hull and powering data. In 1955, the frictional resistance calculation was updated from Froude’s method to Schoenherr’s line, adding a roughness allowance to account for the industry shift from riveted to welded hulls[cite: 9]. Later, the flat-plate friction calculation was changed to the ITTC-57 correlation line because it is simpler to apply and remains accurate throughout the Reynolds number range applicable to the method .
+
+\vspace{\baselineskip}\par\noindent The updated version by Takashiro (1980) extends the residuary resistance data to fuller hull forms ($C_B > 0.8$) and refines the original correction $B/T$ . It also incorporates additional corrections for bulbous bows (based on $C_B$), stern shape, and air resistance.
+\begin{table}[h!]
+    \centering
+    \caption{Hull Parameter Limits for the Takashiro Method \cite{ucl_ship_design_data_book}}
+    \label{tab:takashiro_limits}
+    \begin{tabular}{c c c c c}
+        \toprule
+        \textbf{Min. Value} & & \textbf{Parameter / Condition} & & \textbf{Max. Value} \\
+        \midrule
+        30   & $<$ & $L_{WL}$ (m) & $<$ & 400 \\
+        0.12 & $<$ & $Fn$ & $<$ & 0.44 \\
+        \midrule
+        \multicolumn{5}{c}{\textit{When wetted surface area is calculated:}} \\
+        0.55 & $<$ & $C_B$ (Single-screw) & $<$ & 0.80 \\
+        0.55 & $<$ & $C_B$ (Twin-screw)   & $<$ & 0.65 \\
+        \midrule
+        \multicolumn{5}{c}{\textit{When wetted surface area is user-input:}} \\
+        0.50 & $<$ & $C_B$ (Single-screw) & $<$ & 0.80 \\
+        0.50 & $<$ & $C_B$ (Twin-screw)   & $<$ & 0.65 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% --- Section 4.4.11 Taylor-Gertler ---
+\subsection{Taylor--Gertler}
+
+This method is based on Gertler's (1954) re-analysis of the classic towing tank test data originally generated by Taylor in the early 1900s. Taylor's original series used a cruiser parent hull featuring a 3\% bulbous bow, a U-shaped bow, and a V-shaped stern. Across more than 80 graphically derived models, the longitudinal center of buoyancy ($LCB$) was fixed at the helm and the coefficient of the midship section ($C_X$) was kept constant, while the prismatic coefficient ($C_p$), the length--displacement ratio and the beam--draft ratio were systematically varied.
+
+\vspace{\baselineskip}\par\noindent Gertler updated these results by accounting for the effects of water temperature on viscosity, turbulent boundary-layer flow over the models, and shallow-channel blockage. In this method, non-dimensional residuary resistance is interpolated from Gertler's charts, while frictional resistance is calculated using Schoenherr's formula. A standard correlation allowance ($C_A$) of $0.0004$ is assumed for hulls operating under poor paint or fouling conditions. The valid limits of the hull parameter are summarized in Table~\ref{tab:taylor_gertler_limits}.
+
+\begin{table}[h!]
+    \centering
+    \caption{Hull Parameter Limits for the Taylor--Gertler Method \cite{ucl_ship_design_data_book}}
+    \label{tab:taylor_gertler_limits}
+    \begin{tabular}{c c c c c}
+        \toprule
+        \textbf{Min. Value} & & \textbf{Parameter} & & \textbf{Max. Value} \\
+        \midrule
+        \multicolumn{5}{c}{$LCB$ at amidships, \quad $C_X = 0.925$} \\
+        \midrule
+        0.48   & $<$ & $C_p$ & $<$ & 0.86 \\
+        2.25   & $<$ & $B_{WL}/T_{\text{mean}}$ & $<$ & 3.75 \\
+        0.0007 & $<$ & $C_V$ ($\nabla / L_{WL}^3$) & $<$ & 0.000875 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+\subsection{Fung}
+
+The Fung method (Fung, 1991; updated by Fung and Leibman, 1995) is a statistical regression model developed specifically to predict the calm-water residuary resistance of transom-stern naval combatants and high-speed displacement hulls. Unlike traditional merchant ship methods that become inaccurate at higher speeds or with immersed transom sterns, Fung derived his equations from a large database of Naval Sea Systems Command (NAVSEA) towing tank tests covering destroyers, frigates, corvettes, and cruisers.
+
+\vspace{\baselineskip}\par\noindent The method estimates the residuary resistance coefficient ($C_R$) directly from key parameters of the hull form, including the prismatic coefficient ($C_p$), the slenderness ratio ($L/\nabla^{1/3}$), the beam-to-draft ratio ($B/T$), the longitudinal center of buoyancy ($LCB$) and the transom immersion ratios. The friction resistance is computed separately using the ITTC-57 model--ship correlation line along with a standard roughness allowance ($C_A = 0.0004$). The valid hull parameter limits for the Fung method are summarized in Table~\ref{tab:fung_limits}.
+
+\begin{table}[h!]
+    \centering
+    \caption{Hull Parameter Limits for the Fung Method \cite{maxsurf}}
+    \label{tab:fung_limits}
+    \begin{tabular}{c c c c c}
+        \toprule
+        \textbf{Min. Value} & & \textbf{Parameter} & & \textbf{Max. Value} \\
+        \midrule
+        0.50 & $<$ & $C_p$ & $<$ & 0.72 \\
+        5.00 & $<$ & $L_{WL}/\nabla^{1/3}$ & $<$ & 9.50 \\
+        2.50 & $<$ & $B_{WL}/T_{\text{mean}}$ & $<$ & 5.50 \\
+        $-2.00$ & $<$ & $LCB$ (\% $L_{WL}$ aft) & $<$ & 6.00 \\
+        0.10 & $<$ & $Fn$ & $<$ & 0.90 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+\subsection{Selection of Resistance Prediction Methods}
+
+After reviewing the applicability limits of the empirical and statistical methods discussed above, the \textbf{Fung} and \textbf{NPL} methods were selected as the most suitable approaches to estimate the resistance of our vessel.
+
+\vspace{\baselineskip}\par\noindent Most conventional regression methods such as Holtrop-Mennen, Series 60, BSRA, and Takashiro are derived from full-bodied merchant ship data ($C_B > 0.55$) and are limited to lower Froude numbers ($Fn < 0.33$). In contrast, our Next Generation Corvette design features a slender, fine-lined hull  modeled on the NPL hull form with a transom stern. Comparing our main hull ratios from Table ~\ref{tab:npl_criteria} and Table ~\ref{tab:hydrostatics_dwl} against the validity boundaries confirms that both selected methods fit our vessel well.
+
+\begin{enumerate}[\alph*)]
+    \item \textbf{NPL Method:} Since our hull geometry is derived directly from the National Physical Laboratory (NPL) round-bilge series, this method provides an exact geometric match to predict residuary resistance in our operating speed range.
+    \item \textbf{Fung Method:} Developed specifically for transom-stern naval combatants such as corvettes and frigates, the Fung regression equations accurately capture transom immersion and high-speed wave-making effects within our vessel's slenderness and block coefficient limits.
+\end{enumerate}
+
+\vspace{\baselineskip}\par\noindent Using both the Fung and NPL methods allows us to cross-verify the resistance and effective power predictions before moving on to detailed CFD validation.
+
+\section{Resistance Prediction from NPL Series}
+Each model was weighed to its required displacement and set to a level trim at rest.
+\vspace{\baselineskip}\par\noindent The models were tested in Tank No 3, Ship Division and towed in calm water over a speed range $F_N$ = 0.3 - 1.19. For some of the heavily loaded models, the speed above $F_N$ = 1.0 was considered unrealistic, and in these cases the top speed tested was somewhat lower.
+\vspace{\baselineskip}\par\noindent During each experiment, model speed, resistance, and running attitude were measured and photographs were taken.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.68\linewidth]{CHAPTER 4/model resistance experiment.png}
+    \caption{Calm Water Resistance Experiment \cite{bailey1976npl}}
+    \label{fig:placeholder}
+\end{figure}
+\subsection{Resistance prediction methodology}
+The series of round-bilge models from the National Physical Laboratory (NPL) estimates the effective power of calm-water ($P_E$) of a vessel at any given speed ($V$) by separating the total resistance of the hull ($R_T$) into friction resistance ($R_F$) and residuary resistance ($R_R$):
+\begin{equation}
+    R_T = R_F + R_R
+\end{equation}
+\begin{equation}
+    P_E = R_T \cdot V
+\end{equation}
+
+\subsubsection*{1. Residuary Resistance ($R_R$)}
+Residuary resistance accounts for wave-making and pressure drag and is determined from the non-dimensional NPL design charts using three main hull parameters: the length-to-beam ratio ($L/B$), the volumetric Froude number ($F_\nabla$) and the slenderness coefficient (${M} = L/\nabla^{1/3}$). Because NPL graphs are published for discrete $L/B$ values, the resistance ratio to displacement of the residuary ($R_R/\Delta$) is obtained by interpolating between the bounding $L/B$ curves in the required $F_\nabla$ and ${M}$. Multiplying this ratio by the displacement of the ship ($\Delta$) yields $R_R$.
+
+\subsubsection*{2. Frictional Resistance ($R_F$)}
+Because the original NPL series experiments were analyzed using the 1957 ITTC model--ship correlation line, full-scale frictional resistance is calculated using the same formulation. First, the Reynolds number ($R_N$) is computed at the design speed:
+\begin{equation}
+    R_N = \frac{V \cdot L}{\nu}
+\end{equation}
+where $\nu$ is the kinematic viscosity of seawater ($1.18831 \times 10^{-6}\text{ m}^2/\text{s}$ at $15^\circ\text{C}$). Next, the specific frictional resistance coefficient ($C_F$) for a hydrodynamically smooth hull is found from:
+\begin{equation}
+    C_F = \frac{0.075}{(\log_{10} R_N - 2)^2}
+\end{equation}
+To account for hull surface roughness and paint condition in service, a correlation allowance ($\delta C_F$, typically $0.0004$ to $0.0005$) is added to $C_F$. Using the static wetted surface area ($A$) obtained from the NPL wetted surface chart (or hydrostatic model) and the density of seawater $\rho = 1025.9\text{ kg/m}^3$, the friction resistance is calculated as:
+\begin{equation}
+    R_F = \frac{1}{2} \rho A V^2 (C_F + \delta C_F)
+\end{equation}
+\subsection{Automated Resistance Calculation Using Python}
+
+To automate NPL resistance prediction for multiple speeds and loading conditions, a custom Python script was developed. Rather than manually reading and interpolating values from printed NPL design charts, the program digitizes the NPL wetted-surface tables and residuary resistance curves into a repeatable computational workflow:
+
+\begin{enumerate}
+    \item \textbf{Input Processing:} The script accepts the waterline particulars of the vessel ($L_{WL}$, $B_{WL}$, and displacement $\Delta$) in one or more loading conditions, along with the target speed range in knots.
+    \item \textbf{Slenderness Ratio \& Wetted Surface Area:} For each waterline, the slenderness ratio ($M$) is computed and bounded within the valid NPL range ($6.4 \le M \le 8.3$). Linear interpolation is then applied to the digitized NPL wetted-area dataset to determine the static wetted surface area.
+    \item \textbf{Residuary Resistance ($R_R$):} The NPL residuary resistance curves are represented by 19 fourth-order polynomial equations spanning volumetric Froude numbers ($Fn_{\text{vol}}$) from $0.8$ to $2.6$. At each speed, the script evaluates these polynomials in the slenderness ratio of the vessel, interpolates the exact $Fn_{\text{vol}}$, and multiplies by displacement to obtain $R_R$.
+    \item \textbf{Friction resistance ($R_F$):} Using standard seawater properties at $15^\circ\text{C}$ ($\rho = 1025.9\text{ kg/m}^3$, $\nu = 1.18831 \times 10^{-6}\text{ m}^2/\text{s}$), the Reynolds number is calculated to find the friction coefficient of ITTC-1957 ($C_F$), including a surface roughness allowance of $\delta C_F = 0.0005$.
+    \item \textbf{Output Generation:} Residuary and frictional resistances are summed to obtain total calm-water resistance ($R_T = R_R + R_F$). The program outputs a formatted console table, exports the dataset to a CSV file (\texttt{NPL \_Resistance \_Results.csv}) and generates resistance--speed curves for all waterlines.
+\end{enumerate}
+
+
+\vspace{\baselineskip}\par\noindent  Using these inputs, a Python based computational code was
+developed to generate and evaluate the resistance of the ship at different speeds, as presented in the Appendix ~\ref{app:npl_resistance_calculator}.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\linewidth]{CHAPTER 4/resistance flowchart.png}
+    \caption{Flowchart for Resistance Prediction}
+    \label{fig:placeholder}
+\end{figure}
+\vspace{\baselineskip}\par\noindent Using the automated Python script, the resistance to calm-water was evaluated in a speed range of $20.0$ to $28.0\text{ knots}$ for the design waterline ($L_{WL} = 112.861\text{ m}$, $B_{WL} = 15.56\text{ m}$ and $\Delta = 3606\text{ tonnes}$). The total resistance values computed are presented in Table~\ref{tab:npl_results}.
+
+\begin{table}
+    \centering
+    \caption{Total Calm-Water Resistance Results (NPL Method)}
+    \label{tab:npl_results}
+    \begin{tabular}{cc}
+        \toprule
+        \textbf{Speed (kn)} & \textbf{Total Resistance $R_T$ (kN)} \\
+        \midrule
+        20.0 & 532.594 \\
+        21.0 & 586.216 \\
+        22.0 & 653.659 \\
+        23.0 & 729.227 \\
+        24.0 & 815.352 \\
+        25.0 & 929.030 \\
+        26.0 & 1043.523 \\
+        27.0 & 1166.821 \\
+        28.0 & 1291.881 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{CHAPTER 4/Resistance vs Speed plotted in py.plot.png}
+    \caption{Resistance vs Speed plotted in py.plot}
+    \label{fig:placeholder}
+\end{figure}
+\subsection{Resistance Prediction Using the Fung Method in MAXSURF Resistance}
+
+To evaluate hull resistance using the Fung method without manual regression calculations, the 3D hull model was analyzed in \textbf{MAXSURF Resistance}. Rather than manually entering geometric ratios, the software reads the 3D NURBS hull edge surface directly and automatically extracts the required hydrostatic and form parameters at the design waterline, including waterline length ($L_{WL}$), beam ($B_{WL}$), draft ($T$), prismatic coefficient ($C_p$), half-entrance angle ($i_E$) and transom immersion ratios.
+
+\vspace{\baselineskip}\par\noindent The computational setup and analysis workflow in MAXSURF Resistance followed four main steps:
+\begin{enumerate}
+    \item \textbf{Hull Model Import \& Measurement:} The 3D hull geometry was loaded into MAXSURF Resistance and the design draft ($T = 5.0\text{ m}$) was fixed so the software could automatically measure the submerged volume, wetted surface area and transom area.
+    \item \textbf{Method & Parameter Verification:} The \textbf{Fung} prediction algorithm was selected in the calculation preferences. Before running the solver, MAXSURF checked the vessel's principal ratios against the valid applicability limits of the Fung database to ensure accurate regression results.
+    \item \textbf{Fluid & Friction Settings:} Standard seawater properties were specified in $15^\circ\text{C}$ ($\rho = 1025.9\text{ kg/m}^3$, $\nu = 1.18831 \times 10^{-6}\text{ m}^2/\text{s}$), and the \textbf{ITTC-1957} model--ship correlation line with a standard roughness allowance ($C_A = 0.0004$) was applied to compute the friction resistance.
+    \item \textbf{Speed Range & Output Generation:} The analysis was executed in the target operational speed range of $20$ to $28\text{ knots}$. At each increase in speed, MAXSURF calculated the residuary resistance ($R_R$), friction resistance ($R_F$), total calm-water resistance ($R_T$) and effective power ($P_E$), exporting both tabulated data and speed--power curves for direct comparison with the NPL method.
+\end{enumerate}
+\begin{table}[h!]
+    \centering
+    \caption{Total Calm-Water Resistance Results (Fung Method)}
+    \label{tab:fung_results}
+    \begin{tabular}{cc}
+        \toprule
+        \textbf{Speed (kn)} & \textbf{Total Resistance $R_T$ (kN)} \\
+        \midrule
+        20.0 & 446.5 \\
+        21.0 & 491.1 \\
+        22.0 & 537.3 \\
+        23.0 & 592.6 \\
+        24.0 & 662.0 \\
+        25.0 & 747.1 \\
+        26.0 & 846.5 \\
+        27.0 & 956.1 \\
+        28.0 & 1070.5 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\linewidth]{CHAPTER 4/fung resistance curve.png}
+    \caption{Fung Resistance Curve}
+    \label{fig:Fung Resistance Curv}
+\end{figure}
+\vspace{\baselineskip}\par\noindent Figure~\ref{fig:maxsurf_wave_contour} illustrates the contour of wave elevation generated on the surface of the free wave around the vessel in MAXSURF resistance in high-speed operating conditions. The color bands represent vertical deviations of the water surface relative to the undisturbed calm-water plane, where warm green-to-yellow zones indicate wave crests (positive elevation) and blue-to-magenta zones indicate wave troughs (negative elevation).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\linewidth]{CHAPTER 4/MAXSURF CONTOUR.png}
+    \caption{Free-surface Kelvin wave elevation contour generated around the hull in MAXSURF}
+    \label{fig:maxsurf_wave_contour}
+\end{figure}
+
+\vspace{\baselineskip}\par\noindent From the wave pattern distribution, three primary hydrodynamic features can be observed:
+\begin{itemize}
+    \item \textbf{Bow Wave System:} A localized high-pressure region forms immediately at the stem, generating a distinct primary bow crest (green/yellow) followed closely by a deep forward trough (blue/magenta) along the forward shoulder. Because the hull has a fine entrance angle ($C_B = 0.39$), the bow wave remains well-contained without excessive wave breaking.
+    \item \textbf{Kelvin Wake Pattern:} As the hull advances, energy radiates outward into a classic V-shaped Kelvin wake consisting of diverging waves sweeping aft at an angle and transverse waves trailing perpendicular to the ship's centerline.
+    \item \textbf{Transom Stern Flow \& Rooster Tail:} At high Froude numbers, the water flow separates cleanly from the immersed transom stern rather than closing smoothly behind it. This creates a low-pressure depression immediately aft of the transom, followed by a concentrated wave crest (rooster tail) further astern where the port and starboard flow streams converge.
+\end{itemize}
+
+\vspace{\baselineskip}\par\noindent In general, the wave contour confirms that the resistance to wave formation becomes the dominant component of total drag at higher speeds ($24\text{--}28\text{ knots}$), since significant propulsive energy is continuously transferred to maintain the diverging and transverse wave systems.
+
+\section{CFD Resistance Prediction Using ANSYS Fluent}
+
+\subsection{Introduction and Solver Framework}
+Although empirical methods such as the NPL series and Fung regression equations provide rapid resistance estimates during early design, they rely on historical hull databases and cannot resolve detailed local flow phenomena around the hull. To capture three-dimensional viscous boundary-layer development, free-surface wave deformation, and transom stern flow separation directly from fluid physics, Computational Fluid Dynamics (CFD) simulations were performed using \textbf{ANSYS Fluent 2024 R1}.
+
+\vspace{\baselineskip}\par\noindent The calm-water resistance analysis was conducted on a bare-hull half-hull model, geometrically symmetric of the full scale vessel ($L_{WL} = 112.861\text{ m}$, $B_{WL} = 15.56\text{ m}$, $\Delta = 3606\text{ tonnes}$) advancing at a steady service speed of $20\text{ knots}$ ($10.296\text{ m/s}$). Exploiting port--starboard symmetry halves the computational cell count while maintaining full hydrodynamic accuracy.
+
+\subsection{Computational Domain and Meshing Strategy}
+To prevent reflection of artificial waves and sidewall blockage, the fluid domain was sized following practical guidelines from the International Towing Tank Conference (ITTC) relative to the length of the ship ($L$). The upstream inlet was positioned $2L$ ahead of the bow, the downstream pressure outlet $4L$ aft of the stern, and the lateral outer wall and the bottom boundary $2L$ away from the hull.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{CHAPTER 4/MESH GENERATION.png}
+    \caption{Computational domain setup, named boundary selections (\texttt{inlet}, \texttt{outlet}, \texttt{symmetry}, \texttt{walls}, \texttt{ship}), and meshing workflow in ANSYS Workbench. \cite{ansys_fluent_2024r1}}
+    \label{fig:cfd_mesh_domain}
+\end{figure}
+
+\vspace{\baselineskip}\par\noindent As shown in Figure~\ref{fig:cfd_mesh_domain}, fluid volume was discretized in ANSYS Meshing using a polyhedral-compatible unstructured mesh with local body sizing around the hull and free-surface zone, paired with near-wall inflation layers along the non-slip hull surface to resolve viscous shear gradients. The boundary conditions assigned to each named selection are summarized in Table~\ref{tab:cfd_boundaries}.
+
+\begin{table}[h!]
+    \centering
+    \caption{Computational Domain Boundary Conditions}
+    \label{tab:cfd_boundaries}
+    \begin{tabular}{lll}
+        \toprule
+        \textbf{Boundary Name} & \textbf{Solver Type} & \textbf{Physical Role} \\
+        \midrule
+        \texttt{ship}     & No-slip Wall    & Wetted hull surface for force and drag \\&&integration \\
+        \texttt{inlet}    & Pressure Inlet  & Uniform inflow velocity ($20\text{ kn}$) and \\&&undisturbed water level \\
+        \texttt{outlet}   & Pressure Outlet & Hydrostatic pressure outflow to minimize \\&&wave reflection \\
+        \texttt{symmetry} & Symmetry        & Centerline plane enforcing zero \\&&normal flux \\
+        \texttt{walls}    & Symmetry / Slip & Far-field lateral, bottom, and top \\&&air-phase boundaries \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Governing Physics and Solver Configuration}
+The flow field was solved using the Reynolds average Navier--Stokes (RANS) solver based on Reynolds average Navier-Stokes (RANS) with pseudo-transient time step (time scale factor $0.03$) for numerical stability.
+\begin{itemize}
+    \item \textbf{Turbulence Modeling:} The \textbf{shear stress transport model (SST) $k\text{--}\omega$} was selected because it accurately resolves the shear stresses of the boundary-layer near the wall while remaining stable in the free stream and captures adverse pressure gradients near the stern.
+    \item \textbf{Multiphase Free-Surface Modeling:} The air--water interface was modeled using the two-phase \textbf{Volume of Fluid (VOF)} formulation, tracking the volume fraction of water (Phase 2) and air (Phase 1) across every cell to capture bow wave run-up and Kelvin wave propagation.
+    \item \textbf{Spatial Discretization:} Second-order upwind schemes were used for momentum and turbulence transport, paired with coupled pressure--velocity handling.
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{CHAPTER 4/WHILE ANALYSIS.png}
+    \caption{ANSYS Fluent solver interface showing pseudo-time settings, initial VOF phase distribution, and real-time residual and drag force monitoring during execution. \cite{ansys_fluent_2024r1}}
+    \label{fig:cfd_solver_interface}
+\end{figure}
+
+\subsection{Convergence Behavior}
+The convergence of the solution was evaluated using both the residual decay of the equation and the stabilization of the physical force of the drag (Figure~\ref{fig:cfd_solver_interface}). As shown in Figure~\ref{fig:cfd_residuals}, the scaled residuals for continuity, velocity components ($x, y, z$), turbulent kinetic energy ($k$), specific dissipation rate ($\omega$), and the VOF phase fraction dropped smoothly by three to five orders of magnitude, stabilizing around $10^{-5}$ for velocity and volume fraction equations.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{CHAPTER 4/Screenshot 2026-11-05 154752.png}
+        \caption{Scaled residual history across solver iterations.\cite{ansys_fluent_2024r1}}
+        \label{fig:cfd_residuals}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{CHAPTER 4/Screenshot 2026-11-05 154735.png}
+        \caption{Half-hull longitudinal drag force monitor history.\cite{ansys_fluent_2024r1}}
+        \label{fig:cfd_drag_monitor}
+    \end{minipage}
+\end{figure}
+
+\vspace{\baselineskip}\par\noindent Gleichzeitig, the longitudinal drag monitor on the hull (Figure~\ref{fig:cfd_drag_monitor}) drained initial startup transients within the first 50 iterations and settled onto a steady asymptotic plateau. At convergence, the stabilized longitudinal resistance of the half-hull was approximately measured $280.1\text{ kN}$ (corresponding to a calm-water resistance of the full-hull of $560.2\text{ kN}$ at $20\text{ knots}$).
+
+\subsection{Flow-Field Visualization and Hydrodynamic Analysis}
+Post-processing contours and pathlines confirm that the numerical model captures the key physical features of high-speed hull resistance:
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{CHAPTER 4/Screenshot 2026-11-05 154030.png}
+        \caption{VOF volume fraction contour along the hull side showing waterline wave profile. \cite{ansys_fluent_2024r1}}
+        \label{fig:cfd_vof_hull}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{CHAPTER 4/Screenshot 2026-11-05 154157.png}
+        \caption{Free-surface VOF wave pattern showing Kelvin wake and transom stern depression.\cite{ansys_fluent_2024r1}}
+        \label{fig:cfd_vof_freesurface}
+    \end{minipage}
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Hull Wave Profile (Figure~\ref{fig:cfd_vof_hull}):} The phase volume fraction contour along the hull side clearly shows the sharp air--water interface, highlighting the crest of the bow wave in the stem, a shallow midship trough, and clean flow release in the transom stern.
+    \item \textbf{free surface Kelvin Wake (Figure~\ref{fig:cfd_vof_freesurface}):} Looking down at the free surface, the advancing hull generates a symmetric V-shaped Kelvin wave system radiating aft, accompanied by a distinct low-pressure wave trough immediately behind the immersed transom.
+    \item \textbf{Flow paths and Boundary Layer (Figure~\ref{fig:cfd_pathlines}):} The streamline path lines released along the hull show smooth flow attachment over the slender forward body, gradual thickening of the boundary layer along the midbody, and clean alignment of the axial wake aft of the transom without premature flow separation.
+\end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{CHAPTER 4/Screenshot 2026-11-05 153635.png}
+    \caption{3D hydrodynamic flow pathlines around the submerged hull and wake region.\cite{ansys_fluent_2024r1}}
+    \label{fig:cfd_pathlines}
+\end{figure}
+
+The full-scale calm-water resistance of the hull was evaluated in ANSYS Fluent across five operational speeds ranging from $20.0$ to $28.0\text{ knots}$ (at $2\text{ knot}$ intervals). The total longitudinal resistance forces obtained after convergence at each speed are presented in Table~\ref{tab:cfd_results}.
+
+\begin{table}
+    \centering
+    \caption{Total Calm-Water Resistance Results (ANSYS Fluent CFD)}
+    \label{tab:cfd_results}
+    \begin{tabular}{cc}
+        \toprule
+        \textbf{Speed (kn)} & \textbf{Total Resistance $R_T$ (kN)} \\
+        \midrule
+        20.0 & 509.563 \\
+        22.0 & 604.671 \\
+        24.0 & 697.324 \\
+        26.0 & 799.662 \\
+        28.0 & 907.583 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[htnp]
+    \centering
+    \includegraphics[width=1\linewidth]{CHAPTER 4/ANSYS RESISTANCE GRAPH.png}
+    \caption{Ansys Resistance curve}
+    \label{fig:placeholder}
+\end{figure}
+
+
+\subsection{Comparison of Resistance Prediction Methods}
+
+To evaluate consistency across analytical, empirical and numerical approaches, the full-scale calm-water resistance values predicted by the {Python-based NPL series}, the {MAXSURF Fung method}, and {ANSYS Fluent CFD} are compared across the operational speed range of $20.0$ to $28.0\text{ knots}$ in Table~\ref{tab:three_method_comparison}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Comparison of Total Calm-Water Resistance Across All Three Methods}
+    \label{tab:three_method_comparison}
+    \begin{tabular}{cccc}
+        \toprule
+        \textbf{Speed (kn)} & \textbf{NPL} & \textbf{Fung Method} & \textbf{ANSYS } \\
+        \midrule
+        20.0 & 532.594 & 446.500 & 509.563 \\
+        21.0 & 586.216 & 491.100 &  \\
+        22.0 & 653.659 & 537.300 & 604.671 \\
+        23.0 & 729.227 & 592.600 &  \\
+        24.0 & 815.352 & 662.000 & 697.324 \\
+        25.0 & 929.030 & 747.100 &  \\
+        26.0 & 1043.523 & 846.500 & 799.662 \\
+        27.0 & 1166.821 & 956.100 &  \\
+        28.0 & 1291.881 & 1070.500 & 907.583 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\linewidth]{CHAPTER 4/Comparison of Total Resistance vs. Speed (NPL, Fung & ANSYS CFD.png}
+    \caption{Comparison of Total Resistance vs. Speed (NPL, Fung & ANSYS CFD}
+    \label{fig:placeholder}
+\end{figure}
+\subsubsection*{Discussion of Results}
+As shown in Table~\ref{tab:three_method_comparison}, all three methods capture the same characteristic non-linear rise in resistance as the vessel accelerates from $20.0$ to $28.0\text{ knots}$, where wave-making drag becomes increasingly dominant at higher Froude numbers.
+
+\vspace{\baselineskip}\par\noindent A clear trend across the data set is that the {NPL method predicts a consistently higher resistance} than the MAXSURF Fung and ANSYS Fluent results across every speed step[cite: 18, 20, 47]. This difference stems directly from how the hull surface condition and appendages were modeled in each setup:
+\begin{itemize}
+    \item \textbf{bare hull Setup in ANSYS Fluent and MAXSURF:} Both the CFD simulation and the MAXSURF Fung analysis were performed on a clean and hydrodynamically smooth \textbf{bare hull} without appendages or surface roughness penalties[cite: 23, 31]. As a result, their resistance values represent the pure drag of the naked-hull ($509.563\text{ kN}$ and $446.500\text{ kN}$ at $20\text{ knots}$, respectively).
+    \item \textbf{Roughness and Appendage Allowance in NPL:} In the Python-based NPL calculation, an additional correlation/roughness allowance ($\delta C_F = 0.0005$) was added directly to the ITTC-1957 friction coefficient to account for roughness of the hull surface, the paint condition and the effects of appendage drag [cite: 14]. Including this practical service allowance increases the frictional resistance component throughout the speed curve, resulting in a higher total resistance ($532.594\text{ kN}$ at $20\text{ knots}$ up to $1291.881\text{ kN}$ at $28\text{ knots}$).
+    \item \textbf{Cruise vs. High-Speed Behavior:} At lower cruise speeds ($20\text{--}22\text{ knots}$), the ANSYS Fluent bare-hull results sit closely between the smooth MAXSURF Fung curve and the roughness-adjusted NPL curve[cite: 18, 20, 47]. At the upper speed range ($26\text{--}28\text{ knots}$), the physics-based RANS--VOF simulation in ANSYS Fluent predicts lower drag ($907.583\text{ kN}$ at $28\text{ knots}$) than both empirical methods, reflecting clean high-speed flow separation off the transom stern that regression polynomials tend to estimate more conservatively.
+\end{itemize}
+
+\vspace{\baselineskip}\par\noindent Overall, the strong alignment in the shape and magnitude of the curves in all three independent tools confirms the reliability of the hull design, with the bare-hull CFD/Fung curves providing the clean hydrodynamic baseline and the NPL curve offering a conservative upper bound for the size of the main engine.
+\section{Scope for Next Chapter: Propulsion and Powering}
+
+With the calm-water resistance curves established in the operational speed range of $20.0$ to $28.0\text{ knots}$, the \textbf{NPL series resistance predictions} ($532.594\text{ kN}$ at $20.0\text{ knots}$ up to $1291.881\text{ kN}$ at $28.0\text{ knots}$) are selected as the baseline data set for all subsequent propulsion and power calculations. Because the form of the vessel's hull is derived directly from the NPL round-bilge series and the NPL results incorporate a practical roughness and appendage correlation allowance ($\delta C_F = 0.0005$), using this curve provides a reliable and conservative upper bound for sizing the propulsion system.
+
+\vspace{\baselineskip}\par\noindent Using the NPL resistance dataset, the upcoming chapter will cover four core engineering stages:
+\begin{itemize}
+    \item \textbf{Estimation of effective and delivered power:} Converting the total resistance values of NPL ($R_T$) into Effective Power ($P_E = R_T \cdot V$) across the cruise and maximum speed profiles, and incorporating the appropriate sea margins and the coefficients of interaction between the hull and the propeller (wake fraction $w$, thrust deduction factor $t$, and relative rotative efficiency $\eta_R$) to determine Delivered Power ($P_D$) and Brake Power ($P_B$).
+    \item \textbf{Propeller Design and Selection:} Determining the optimal propeller geometry—including diameter, pitch-to-diameter ratio ($P/D$), expanded blade area ratio ($A_E/A_O$) and blade count—using standard propeller series charts (such as Wageningen B-series or Controllable Pitch Propeller data) while checking against cavitation limits at high speeds.
+    \item \textbf{Propulsion Plant Configuration:} Evaluating suitable naval propulsion arrangements—such as Combined Diesel and Diesel (CODAD) or Combined Diesel or Gas (CODOG)—to meet both economical long-range patrol cruising ($20\text{ knots}$) and high-speed sprint requirements ($28\text{ knots}$) within the vessel's machinery space and acoustic signature constraints.
+    \item \textbf{Main Engine Sizing and Matching:} Selecting commercial marine prime movers and reduction gearboxes that match the hull's NPL-based power--speed demand curve with adequate continuous service rating (CSR) margins.
+\end{itemize}
+\begin{figure}[htbp]
+    \centering
+
+    \begin{minipage}{0.2\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{CHAPTER 4/QR CODE.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.68\textwidth}
+        \raggedright
+        \textit{Scan the QR code to access the digital copy of this chapter,
+        together with the LaTeX code,pyrhon progra, Ansys dat$\&$cas files, appendix, and reference bib.tex}.
+    \end{minipage}
+\end{figure}
+
+
+
+\clearpage
 \thispagestyle{empty}
 \null
 \newpage
@@ -3530,6 +4258,7 @@ With the hull geometry and hydrostatic characteristics established, the next cha
 
 \bibliography{refernce}
 \clearpage
+
 \appendix
 \input{APPENDIX}
 \clearpage
