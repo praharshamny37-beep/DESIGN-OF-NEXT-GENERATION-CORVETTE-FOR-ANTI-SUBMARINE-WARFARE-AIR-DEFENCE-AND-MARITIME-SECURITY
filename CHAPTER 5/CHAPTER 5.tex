@@ -1,0 +1,116 @@
+\documentclass[12pt,a4paper,twoside]{report}
+\usepackage{graphicx}
+\usepackage{keyval}
+\usepackage[top=1.87cm,bottom=1.9cm,inside=3cm,outside=1.25cm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+\usetikzlibrary{positioning,shapes.geometric}
+\usepackage{listings}
+\usepackage{pdfpages}
+\usepackage{rotating}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+\usepackage{siunitx}
+\tikzset{startstop/.style={rectangle, rounded corners, draw=black, fill=red!30, minimum width=3cm, minimum height=1cm, text centered}}
+
+\usepackage{amsmath}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{pdflscape}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+\pagestyle{fancy}
+\usepackage{float}
+
+\usepackage{longtable}
+\fancyhf{}
+\usepackage{url}
+\fancyhead[R]{
+\fontsize{10}{12}
+\textit{Department of Ship Technology, CUSAT, B.Tech (NA\&SB), Batch -- XLVIII}
+}
+\usepackage{enumerate}
+\fancyfoot[C]{
+\thepage
+}
+
+\renewcommand{\headrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+\fancyhf{}
+
+\fancyhead[R]{
+\fontsize{10}{12}
+\textit{Department of Ship Technology, CUSAT, B.Tech (NA\&SB), Batch -- XLVIII}
+}
+
+\fancyfoot[C]{
+\thepage
+}
+
+\renewcommand{\headrulewidth}{0pt}
+}
+
+\usepackage{titlesec}
+\titleformat{\chapter}[hang]{\centering\fontsize{20}{16}\bfseries}{}{0pt}{}
+
+\begin{document}
+
+\pagenumbering{roman}
+
+
+\tableofcontents
+
+
+\listoffigures
+
+
+\listoftables
+
+
+
+
+\pagenumbering{arabic}
+\setcounter{chapter}{4}
+\begin{titlepage}
+    \centering
+    \vspace*{\fill}
+
+    {\fontsize{16}{19}\selectfont\bfseries CHAPTER 5\par}
+    \vspace{0.6cm}
+    {\fontsize{16}{19}\selectfont\bfseries POWERING\par}
+
+    \vspace*{\fill}
+\end{titlepage}
+\chapter{POWERING}
+
+
+
+
+\clearpage
+\thispagestyle{empty}
+\null
+\newpage
+\bibliographystyle{IEEEtran}
+
+\bibliography{refernce}
+\clearpage
+
+\appendix
+\input{APPENDIX}
+\clearpage
+
+
+\end{document}

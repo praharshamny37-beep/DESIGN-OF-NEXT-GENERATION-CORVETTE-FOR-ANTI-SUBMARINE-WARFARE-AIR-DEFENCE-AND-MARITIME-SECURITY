@@ -587,16 +587,26 @@ To evaluate hull resistance using the Fung method without manual regression calc
 \subsection{Introduction and Solver Framework}
 Although empirical methods such as the NPL series and Fung regression equations provide rapid resistance estimates during early design, they rely on historical hull databases and cannot resolve detailed local flow phenomena around the hull. To capture three-dimensional viscous boundary-layer development, free-surface wave deformation, and transom stern flow separation directly from fluid physics, Computational Fluid Dynamics (CFD) simulations were performed using \textbf{ANSYS Fluent 2024 R1}.
 
-\vspace{\baselineskip}\par\noindent The calm-water resistance analysis was conducted on a bare-hull half-hull model, geometrically symmetric of the full scale vessel ($L_{WL} = 112.861\text{ m}$, $B_{WL} = 15.56\text{ m}$, $\Delta = 3606\text{ tonnes}$) advancing at a steady service speed of $20\text{ knots}$ ($10.296\text{ m/s}$). Exploiting port--starboard symmetry halves the computational cell count while maintaining full hydrodynamic accuracy.
+\vspace{\baselineskip}\par\noindent The calm-water resistance analysis was conducted on a half-hull model of bare-hull, geometrically symmetric of the full scale vessel ($L_{WL} = 112.861\text{ m}$, $B_{WL} = 15.56\text{ m}$, $\Delta = 3606\text{ tonnes}$) advancing at a steady service speed of $20\text{ knots}$ ($10.296\text{ m/s}$). Exploiting port--starboard symmetry halves the computational cell count while maintaining full hydrodynamic accuracy.
 
 \subsection{Computational Domain and Meshing Strategy}
 To prevent reflection of artificial waves and sidewall blockage, the fluid domain was sized following practical guidelines from the International Towing Tank Conference (ITTC) relative to the length of the ship ($L$). The upstream inlet was positioned $2L$ ahead of the bow, the downstream pressure outlet $4L$ aft of the stern, and the lateral outer wall and the bottom boundary $2L$ away from the hull.
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.92\textwidth]{CHAPTER 4/MESH GENERATION.png}
-    \caption{Computational domain setup, named boundary selections (\texttt{inlet}, \texttt{outlet}, \texttt{symmetry}, \texttt{walls}, \texttt{ship}), and meshing workflow in ANSYS Workbench. \cite{ansys_fluent_2024r1}}
-    \label{fig:cfd_mesh_domain}
+    \begin{minipage}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{CHAPTER 4/MESH GENERATION.png}
+        \caption{Ansys Mesh Interface.\cite{ansys_fluent_2024r1}}
+        \label{fig:cfd_residuals}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{CHAPTER 4/Screenshot 2026-12-08 090641.png}
+            \caption{Boundary of Influence in Ansys.\cite{ansys_fluent_2024r1}}
+        \label{fig:cfd_drag_monitor}
+    \end{minipage}
 \end{figure}
 
 \vspace{\baselineskip}\par\noindent As shown in Figure~\ref{fig:cfd_mesh_domain}, fluid volume was discretized in ANSYS Meshing using a polyhedral-compatible unstructured mesh with local body sizing around the hull and free-surface zone, paired with near-wall inflation layers along the non-slip hull surface to resolve viscous shear gradients. The boundary conditions assigned to each named selection are summarized in Table~\ref{tab:cfd_boundaries}.

@@ -1,0 +1,565 @@
+\documentclass[12pt,a4paper,twoside]{report}
+\usepackage{graphicx}
+\usepackage{keyval}
+\usepackage[top=1.87cm,bottom=1.9cm,inside=3cm,outside=1.25cm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+\usetikzlibrary{positioning,shapes.geometric}
+\usepackage{listings}
+\usepackage{pdfpages}
+\usepackage{rotating}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric}
+\usepackage{siunitx}
+\tikzset{startstop/.style={rectangle, rounded corners, draw=black, fill=red!30, minimum width=3cm, minimum height=1cm, text centered}}
+
+\usepackage{amsmath}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{pdflscape}
+\usepackage{multirow}
+\usepackage{wrapfig}
+\usepackage{rotating}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    citecolor=blue,
+    urlcolor=blue
+}
+\pagestyle{fancy}
+\usepackage{float}
+
+\usepackage{longtable}
+\fancyhf{}
+\usepackage{url}
+\fancyhead[R]{
+\fontsize{10}{12}
+\textit{Department of Ship Technology, CUSAT, B.Tech (NA\&SB), Batch -- XLVIII}
+}
+\usepackage{enumerate}
+\fancyfoot[C]{
+\thepage
+}
+
+\renewcommand{\headrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+\fancyhf{}
+
+\fancyhead[R]{
+\fontsize{10}{12}
+\textit{Department of Ship Technology, CUSAT, B.Tech (NA\&SB), Batch -- XLVIII}
+}
+
+\fancyfoot[C]{
+\thepage
+}
+
+\renewcommand{\headrulewidth}{0pt}
+}
+
+\usepackage{titlesec}
+\titleformat{\chapter}[hang]{\centering\fontsize{20}{16}\bfseries}{}{0pt}{}
+
+\begin{document}
+
+\pagenumbering{roman}
+
+
+\tableofcontents
+
+
+\listoffigures
+
+
+\listoftables
+
+
+
+
+\pagenumbering{arabic}
+\begin{titlepage}
+    \centering
+    \vspace*{\fill}
+
+    {\fontsize{16}{19}\selectfont\bfseries CHAPTER 1\par}
+    \vspace{0.6cm}
+    {\fontsize{16}{19}\selectfont\bfseries INTRODUCTION\par}
+
+    \vspace*{\fill}
+\end{titlepage}
+    \chapter{Introduction}
+    \section{Martime Geography }The geopolitical architecture of South Asia is fundamentally dictated by the maritime 
+geography of the Indian Peninsula. Extending deep into the Indian Ocean Region (IOR), the 
+Indian land mass acts as a massive natural pier that divides the northern expanse of the ocean 
+into two distinct hydrographic bodies: the Arabian Sea to the west and the Bay of Bengal to the 
+east. This geographic configuration endows India with a highly vulnerable coastline of 7,516.6 
+km, encompassing nine coastal states, two union territories, and two major island 
+archipelagos, the Lakshadweep Islands in the west and the strategic Andaman and Nicobar 
+chain in the east. 
+\vspace{\baselineskip}\par\noindent From an economic perspective, India relies on the maritime domain for national survival. More 
+than 95\% of the nation’s trade volume and more than 68\% of its total value are transported via 
+merchant shipping lanes. More critically, India imports more than 80\% \ of its crude oil requirements, 
+the vast majority of which passes through deep-sea lanes before arriving at critical domestic 
+ports such as Mumbai, Mundra, Paradip and Visakhapatnam. The United Nations Convention 
+on the Law of the Sea (UNCLOS) grants India an Exclusive Economic Zone (EEZ) that covers 
+more than 2.02 million square kilometers. This vast area contains rich fisheries, extensive 
+polymetallic nodules, and vital oAshore energy infrastructure, including oil fields of the Mumbai High and 
+Krishna-Godavari basin.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\linewidth]{CHAPTER 1/Indian Ocean Region and Key Maritime Links.png}
+    \caption{Indian Ocean Region and Key Maritime Links \cite{cesak2016andaman}}
+    \label{fig:placeholder}
+\end{figure}
+\vspace{\baselineskip}\par\noindent Beyond domestic concerns, India's strategic position straddles the world’s primary maritime Sea Lines of Communication (SLOCs). The global maritime economy depends on three critical choke points bordering the IOR: the Strait of Hormuz (facilitating the transit of Middle Eastern hydrocarbons), Bab-el-Mandeb (connecting the Red Sea to the Mediterranean via the Suez Canal) and the Strait of Malacca (the gateway to the South China Sea and the Pacific Ocean). Approximately 70\% of the global oil trade and 50\% of the world's container traffic traverse these waters annually. Consequently, any disruption to these lines, whether by state sponsored blockades, asymmetric piracy, or localized conflict, poses a direct threat to India’s economic stability and regional energy security.
+\section{Fleet Capabilities and Gaps}The Indian Navy operates to project power, ensure sea control, and maintain Maritime Domain Awareness (MDA) throughout the IOR.
+\subsection{Core Strengths}
+\begin{enumerate}[\alph*)]
+    \item \textbf{Carrier Aviation and Blue-Water Projection:}The Indian Navy is  one of a select few global forces operating multiple active Carrier Strike Groups (CSGs). The operational deployment of INS Vikramaditya and the indigenous INS Vikrant gives the navy a distinct advantage in projecting organic air power, enforcing wide-area sea control, and providing comprehensive air defense shields far beyond the range of land based aircraft.
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.75\linewidth]{CHAPTER 1/INS Vikramaditya aircraft carrier at sea.png}
+        \caption{INS Vikramaditya aircraft carrier at sea \cite{indiannavy2021vikramaditya}}
+        \label{fig:placeholder}
+    \end{figure}
+    \item \textbf{Stealth Platform Development:}Indian design capabilities have progressed through projects like the Kolkata and Visakhapatnam-class (Project 15A\&B) guided missile destroyers and the Shivalik and Nilgiri-class (Project 17\&17A) stealth frigates. These ships show advanced mastery of radar cross-section (RCS) reduction techniques, infrared signature suppression, and network-centric warfare through integrated Combat Management Systems (CMS).
+    \item \textbf{Material and Technological Infrastructure: }Collaborations between the Defence Research and Development Organisation (DRDO) and the Steel Authority of India Limited (SAIL) led to the domestic production of DMR 249A and DMR 249B high-tensile warship-grade steel. This development eliminated reliance on foreign suppliers for structural hull plates.
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.75\linewidth]{CHAPTER 1/INS Imphal Project 15B destroyer.png}
+        \caption{INS Imphal Project 15B destroyer \cite{indiannavy2024imphal}}
+        \label{fig:placeholder}
+    \end{figure}
+    \item \textbf{Fiscal and Operational Inter-operability: }Decades of executing 
+ highly integrated bilateral and multilateral exercises (such as Malabar and Milan) have optimized tactical communication links and cross deck helicopter logistics, positioning the Indian Navy as a primary security 
+provider in the region.
+\begin{table}[htbp]
+    \centering
+    \caption{Core Strengths and Structural Vulnerabilities}
+    \label{tab:core_strengths_vulnerabilities}
+    \renewcommand{\arraystretch}{1.25}
+    \setlength{\tabcolsep}{8pt}
+    \begin{tabular}{clcl}
+        \toprule
+        \multicolumn{2}{c}{\textbf{Core Strengths}} &
+        \multicolumn{2}{c}{\textbf{Structural Vulnerabilities}} \\
+        \midrule
+        \textbf{No.} & \textbf{Description} &
+        \textbf{No.} & \textbf{Description} \\
+        \midrule
+        1 & Carrier strike group capability &
+        1 & Fleet depletion in littoral hulls \\
+        
+        2 & Advanced domestic stealth tech &
+        2 & Critical submarine shortages \\
+        
+        3 & Indigenous DMR 249A steel production &
+        3 & High operational asset fatigue \\
+        
+        4 & High inter operability standards &
+        4 & Deficit in mine counter measures \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+
+\end{enumerate}
+\subsection{Structural Vulnerabilities}
+\begin{enumerate}[\alph*)]
+    \item \textbf{Asset Distribution Overstretch: }A critical gap exists between heavy blue-water combatants (destroyers and frigates) and light coastal assets. Using a 7,000-tonne stealth destroyer for routine anti-piracy operations, maritime border enforcement, or escort duties causes unnecessary wear and tear on complex machinery and expends disproportionate amounts of fuel.
+    \item \textbf{Under-sea Warfare Shortages:}
+    The conventional diesel-electric submarine fleet faces block obsolescence. Delays in procurement frameworks have caused a dip in the minimum required hull count, limiting the navy's ability to maintain continuous underwater surveillance at key maritime choke points.
+    \item \textbf{Mine Counter-Measures (MCM) Shortfall: }The fleet has a noticeable deficit in dedicated Mine Counter Measure Vessels (MCMVs). This lack of modern mine hunting sonar systems and autonomous underwater vehicles (AUVs) leaves vital commercial ports and naval bases vulnerable to asymmetric naval mining.
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.75\linewidth]{CHAPTER 1/Indian Navy active fleet composition chart.jpg}
+        \caption{Indian Navy active fleet composition chart}
+        \label{fig:Indian Navy active fleet composition chart}
+    \end{figure}
+    \item \textbf{Littoral Defense Gaps: }
+    Legacy missile boats (such as the Veer class) and older corvettes (like the Kora and Khukri class) lack advanced anti-submarine sonar suites, vertical launch surface-to-air missile systems, and modern stealth geometries. This leaves them vulnerable in highly contested, modern anti-access/area-denial (A2/AD) environments.
+    
+\end{enumerate}
+\section{Threat Matrix and Security Challenges}India’s maritime operating environment is shaped by traditional state rivalries and evolving asymmetric threats. The northern Indian Ocean is increasingly contested, requiring a highly adaptable surface fleet.
+\subsection{Traditional State Threats}
+\label{subsec:traditional_state_threats}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.3\linewidth]{CHAPTER 2/India-China military and naval strength comparison infographic.png}
+    \caption{India-China military and naval strength comparison infographic}
+    \label{fig:India-China military and naval strength comparison infographic}
+\end{figure}
+
+\noindent
+\begin{enumerate}[\alph*)]
+    \item \textbf{People's Liberation Army Navy (PLAN) Expansion:}
+The Chinese Navy has expanded its presence in the IOR through its ``String of Pearls''
+strategy. This involves establishing dual use commercial and military port facilities
+in Gwadar (Pakistan), Hambantota (Sri Lanka), and Djibouti on the Horn of Africa.
+PLAN deployments include nuclear powered attack submarines (SSNs), conventional
+hunter killer submarines (SSKs), satellite-tracking ships, and hydrographic research
+vessels. These assets operate inside India's maritime zone to monitor naval activities
+that affect acoustic detection.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\linewidth]{CHAPTER 1/China and Pakistan “Sea Guardian” bilateral naval exercise.png}
+    \caption{China and Pakistan “Sea Guardian” bilateral naval exercise \cite{iria2023seaguardian}}
+    \label{fig:placeholder}
+\end{figure}
+
+\item \textbf{Pakistan Navy Modernization:}
+Operating along India's western flank, the Pakistan Navy has focused on building a
+specialized underwater denial force. The acquisition of advanced
+\textit{Hangor} class conventional submarines equipped with Air Independent
+Propulsion (AIP) allows these vessels to remain submerged for extended periods.
+This presents a major challenge to surface forces in the shallow, noisy
+hydroacoustic environments of the Arabian Sea.
+
+\end{enumerate}
+\subsection{Asymmetric Security Threats}
+\begin{enumerate}[\alph*)]
+    \item \textbf{Anti-Ship Cruise Missile (ASCM) Proliferation: }
+    Low cost, high speed anti-ship missiles have spread to non state actors and proxy forces. Incidents involving sea-skimming missiles like the C-802 or variants in restricted waters like the Red Sea prove that even minor actors can threaten unstealthy surface combatants.
+    \item \textbf{Unmanned Systems and Drone Swarms: }The widespread use of low-cost loitering munitions and explosive Unmanned Surface Vessels (USVs) has altered littoral warfare. A modern warship must be able to detect, track, and destroy multiple small, fast-moving surface and aerial targets simultaneously.
+    \item\textbf{Transnational Maritime Crime:}The IOR continues to deal with traditional security issues, including piracy originating from the Somali basin, maritime narcotics trafficking, weapons smuggling used to fund regional insurgencies, and widespread Illegal, Unreported, and Unregulated (IUU) fishing that depletes local marine resources.
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.75\linewidth]{CHAPTER 1/indian Ocean maritime security and crime incident graph.png}
+        \caption{Indian Ocean maritime security and crime incident graph \cite{globalmaritimehub2026indianocean}}
+        \label{fig:placeholder}
+    \end{figure}
+\end{enumerate}
+\section{Technical and Tactical Role}
+In naval engineering terminology, a Corvette is defined as a surface combatant falling between an Offshore Patrol Vessel (OPV) and a Frigate. It typically features a displacement of 1,000 to 3,500 tons, an overall length between 80 and 120 meters, and a hull optimized for speed, maneuverability, and shallow-drift operations.
+The engineering and operational necessity of the corvette class stems from basic naval economics and hydrodynamic principles.
+\subsection{Littoral Hydrodynamics and Tactical Maneuverability}
+Large surface vessels such as destroyers require significant operational drafts (often exceeding 6.5 meters), making them poorly suited for shallow coastal archipelagos, sandbanks, and restricted littoral channels. The shallow draft of a corvette (typically less than 4.5 meters) allows it to navigate these confined spaces easily. This shallow draft provides access to smaller ports and offers tactical cover near irregular coastlines, where land clutter can disrupt enemy radar tracking.
+\subsection{The Weapon to Displacement Efficiency Ratio}
+Modern structural design, lightweight composite superstructures, and compact weapon electronics allow engineers to mount heavy armament onto smaller hulls. A modern 3,500-ton corvette can carry supersonic anti-ship cruise missiles, active towed array sonars, torpedo launchers, and vertical launch air defense networks capabilities previously restricted to 6,000-ton frigates.
+\subsection{Operational Cost Optimization}
+Building and maintaining a destroyer requires significant capital expenditure and large crew complements (often more than 250 personnel). In contrast, a corvette integrates extensive automation such as automated machinery control systems (AMCS) and smart damage control systems which reduces the crew's requirements to fewer than 150 personnel. This lower manning requirement, combined with a smaller displacement, reduces fuel consumption and lowers overall lifecycle costs while keeping a highly capable combat asset at sea.
+\section{Evolution of Fleet Hulls}
+The development of the Indian Navy's corvette fleet marks a clear transition from basic foreign imports to advanced, domestically designed stealth platforms.
+\subsection{Legacy Strike Hulls}
+The older framework relied on Veer class missile boats (derived from the Soviet Project 1241RE Tarantul class) and Kora class guided-missile corvettes. These platforms offered high speeds and heavy forward fire networks, but lacked comprehensive multi-mission capabilities, offering limited air defense and minimal anti-submarine protection.
+\subsection{Project 28 (Kamorta Class)}
+To address the growing threat of submarines in the region, the Directorate of Naval Design developed the Project 28 Kamorta-class ASW corvette. Built by Garden Reach Shipbuilders \& Engineers (GRSE) in Kolkata, these vessels have a full load displacement of 3,300 to 3,500 tons, an overall length of 109.1 meters and a beam of 13.7 meters.
+\vspace{\baselineskip}\par\noindent The Project 28 class introduced several key structural innovations:
+\begin{enumerate}[\alph*)]
+    \item \textbf{Advanced Stealth Geometries: }The hull utilizes an 'X-form' cross section with inclined superstructure bulkheads to scatter incoming radar waves, significantly lowering the vessel's radar cross-section.
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.7\linewidth]{CHAPTER 1/INS Kamorta antisubmarine corvette at sea.png}
+        \caption{INS Kamorta antisubmarine corvette at sea \cite{bharatpedia2026kamorta}}
+        \label{fig:placeholder}
+    \end{figure}
+    \item \textbf{Composite Superstructure Integration: }The upper superstructure incorporates Carbon Fiber Reinforced Plastic (CFRP) structural panels co-bonded to the steel hull structure. This lowered the ship’s vertical center of gravity, which improved intact stability margins and reduced overall structural weight.
+    \item \textbf{Acoustic Quieting and Vibration Isolation: }
+    The main machinery is mounted on specialized raft isolation systems. This arrangement absorbs structural vibrations before they reach the hull plating, reducing the underwater radiated noise signature to hamper detection by enemy passive sonars.
+    \item \textbf{Propulsion System: }
+    The propulsion plant uses a Combined Diesel and Diesel (CODAD) configuration, pairing four Pielstick 12 PA6 STC diesel engines to drive twin controllable-pitch propellers, achieving a top speed of 32 knots and an economical cruising range of 4,000 nautical miles at 14 knots.
+\end{enumerate}
+\section{Next Gneration Missile Vessels (NGMV)}
+Designed to replace the aging Veer class, the NGMV is a specialized anti-surface strike vessel. Displacing roughly 1,437 tons with an overall length of 89 meters and a narrow beam of 12 meters, these ships are engineered for high-speed dashes.
+\vspace{\baselineskip
+}\par\noindent The propulsion layout uses a Combined Diesel and Gas (CODAG) system that pairs a General Electric LM2500 gas turbine with two cruising diesel engines to power three Kongsberg Kamewa waterjets. This setup enables a maximum speed of 35 knots. The primary armament consists of eight BrahMos supersonic anti-ship cruise missiles carried in slant-launch configurations, combined with a 24 cell Vertical Launch Short Range Surface-to-Air Missile (VL-SRSAM) system for point defense.
+\subsection{Next Generation Corvettes (NGC)}
+The future core of the littoral combat fleet is the Next Generation Corvette program. Approved by the Ministry of Defense, this program involves constructing eight multi-role surface combatants, with GRSE serving as the lead shipyard for five hulls and Goa Shipyard Limited (GSL) building the remaining three.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\linewidth]{CHAPTER 1/Indian Navy Next Generation Corvette (NGC) schematic concept.png}
+    \caption{Indian Navy Next Generation Corvette (NGC) schematic concept \cite{defencedecode2025post}}
+    \label{fig:placeholder}
+\end{figure}
+The NGC features a planned displacement of 3,800 to 4,000 tons, a length of under 120 meters, and a beam of under 15 meters. The propulsion system will utilize a robust CODAG network, combining two Rolls-Royce MT30 gas turbines with four indigenous 6 MW diesel engines to ensure a sustained cruising range of 4,000 nautical miles at 14 knots and top speeds exceeding 27 knots. The armament suite includes eight BrahMos cruise missiles, 24 vertical launch anti-missile defense cells, and dual triple-tube 324 mm lightweight torpedo launchers.
+\section{Operational History and Case Studies}
+Small, heavily armed surface vessels have played a critical role in major operations conducted by the Indian Navy, validating their operational concept through direct combat success.
+\subsection{Operations Trident and Python (1971)}
+During the 1971 Indo-Pakistani War, the Indian Navy deployed Osa class missile boats the technological precursors to the modern missile corvette in offensive operations. On 4 December 1971, under Operation Trident, these agile vessels executed a high speed strike against the Pakistani naval hub at Karachi.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\linewidth]{CHAPTER 1/Karachi harbor burning during Operation Trident.png}
+    \caption{Karachi harbor burning during Operation Trident \cite{iadn_operationtrident}}
+    \label{fig:placeholder}
+\end{figure}
+Firing Soviet supplied P-15 Termit anti-ship missiles, they sank the destroyer PNS Khaibar and the minesweeper PNS Muhafiz, while severely damaging merchant assets and shore based fuel storage tanks. Days later, Operation Python struck the port again, crippling the local maritime logistics network. These actions established sea control for India in the northern Arabian Sea and demonstrated the striking power of small, fast missile combatants.
+
+\subsection{Operation Vijay and Operation Talwar (1999)}
+During the 1999 Kargil Conflict, the Indian Navy launched Operation Talwar to put aggressive pressure on Pakistan's maritime trade routes. Missile corvettes were deployed alongside larger destroyers to form a tight naval blockade in the northern Arabian Sea.
+\vspace{\baselineskip}\par\noindent This forward deployment cut off commercial fuel routes to Karachi and discouraged the possible escalation of the Pakistani navy. The ability of corvettes to operate effectively near shallow coastal borders allowed larger capital ships to maintain broader sea-denial screens further out at sea.
+\subsection{Anti-Piracy and Escort Deployments (2000s – Present)}
+In response to the rise of piracy in the western Indian Ocean and the Gulf of Aden, the Indian Navy has maintained a continuous presence in these high-risk areas. Corvettes have proven highly effective for these missions. Their operational endurance allows them to conduct extended patrols, while their onboard helicopter facilities and rigid hull inflatable boats (RHIBs) enable rapid boarding actions. Deploying corvettes for these tasks keeps international sea lanes open while preserving larger destroyers for primary defense duties elsewhere.
+\section{Modular Design Principles}
+A fundamental aspect of modern corvette design is the adoption of modular payload architectures. Historically, warships were designed around fixed systems; weapons and sensors were permanently integrated into the structural fabric of the hull. This traditional approach meant that mid-life refits took years to complete, requiring extensive structural cutting, welding, and balance reconalibrations.
+\vspace{\baselineskip}\par\noindent A fundamental aspect of modern corvette design is the adoption of modular payload architectures. Historically, warships were designed around fixed systems; weapons and sensors were permanently integrated into the structural fabric of the hull. This traditional approach meant that mid life refits took years to complete, requiring extensive structural cutting, welding, and balance reconalibrations.
+Modern corvette engineering solves this issue using standardized interfaces such as standardized containerized mission slots which allow systems to be quickly swapped out.
+\subsection{Structural and Utility Standardization}
+Mission bays are engineered with uniform spatial dimensions, structural load foundations, standard electrical connections, and uniform cooling water systems. This design allows the vessel's primary role to be reconfigured within 48 hours at a forward naval base.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\linewidth]{CHAPTER 1/Concept of NGC.png}
+    \caption{Concept of NGC}
+    \label{fig:placeholder}
+\end{figure}
+\subsection{Anti-Submarine Warfare (ASW) Mode}
+The modular bay is equipped with an active towed array sonar system, processing racks, and lightweight torpedo storage systems.
+\subsection{Anti-Surface Warfare (ASuW) Mode}
+The ASW systems are removed and replaced with containerized surface-to-surface missile launch systems or long-range loitering munitions to boost surface striking power.
+\subsection{Humanitarian Assistance and Disaster Relief (HADR) Mode}
+The weapons modules are replaced with mobile medical stations, water purification machinery, and emergency supplies, allowing the corvette to act as a first responder during regional environmental crises.
+\section{Signature Management Systems}
+Surviving in modern contested littorals requires a comprehensive approach to signature management. Because corvettes operate closer to hostile coastlines than larger frigates, they face higher exposure to land-based radar installations, thermal imaging networks, and shallow water acoustic sensor arrays.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\linewidth]{CHAPTER 1/Signature Management System.png}
+    \caption{Signature Management System}
+    \label{fig:placeholder}
+\end{figure}
+\subsection{Electromagnetic Control (RCS)}
+Reducing the vessel's Radar Cross-Section relies on geometric configuration and advanced material placement:
+\begin{enumerate}[\alph*)]
+    \item \textbf{Bulkhead Orientation: }
+    Superstructure slopes are maintained at angle configurations between 10 degrees to 15 degrees relative to the vertical plane. This angle prevents orthogonal radar reflections, scattering incoming electromagnetic waves away from the enemy receiver antenna.
+    \item \textbf{Flush Integration: }Deck equipment including mooring winches, bitts, and chocks is positioned beneath the main deck or hidden behind clean bulwark screens.
+    \item \textbf{Radar Absorbent Materials (RAM): }The superstructure is treated with specialized multi-layer dielectric and magnetic RAM coatings. These coatings convert incoming electromagnetic energy into thermal energy, significantly reducing the ship's overall radar detection range.
+\end{enumerate}
+\subsection{Hydroacoustic Signature Mitigation (Underwater Radiated Noise)}
+Passive acoustic sonars in enemy submarines represent a serious threat to the surface hulls. Minimizing Underwater Radiated Noise requires isolated machinery layouts.
+\begin{enumerate}[\alph*)]
+    \item \textbf{Double-Resilient Mount Isolation: }
+    Main propulsion diesels and diesel generator sets are attached to an intermediate structural raft plate via elastomeric isolators. This assembly is then mounted to the ship's primary framing network using a second set of high-deflection rubber isolators, blocking structural vibrations from reaching the outer hull plating.
+    \item \textbf{Air Injection Systems (Masker Systems): }
+    Perforated air emitter bands are installed along the hull's exterior near the engine spaces. These bands discharge a continuous screen of micro bubbles into the boundary layer, altering the local acoustic impedance and dampening internal machinery noise.
+    \item \textbf{Propeller Cavitation Controls: }
+    Propeller blade geometries are optimized using advanced computational fluid dynamics (CFD) to delay the onset of tip cavitation. Additionally, air is injected through the propeller hub and out along the blade edges (Pratt Prairie systems) to collapse cavitation bubbles smoothly, reducing high-frequency acoustic emissions.
+\end{enumerate}
+\section{The Strategic Imperative for Indigenous Shipbuilding(Aatmanirbhar Bharat)}Transitioning from foreign procurement to absolute domestic self-reliance 
+(Aatmanirbhar Bharat) is a key requirement for modern Indian warship design. 
+Historically, relying on foreign shipyards created significant vulnerabilities: 
+
+\subsection{Geopolitical Sanction Risks }
+Relying on foreign suppliers leaves naval construction programs 
+vulnerable to sudden changes in international relations, technology 
+transfer restrictions, and unilateral sanctions. These external  
+disruptions can block spare part pipelines during periods of active 
+conflict.
+\subsection{Lifecycle and Configuration Control}
+When a warship is designed and built domestically, the navy retains 
+absolute control over its configuration management data. This allows 
+engineers to modify structural frames, update software code in the 
+Combat Management System, and replace aging electronic subsystems 
+without requiring permission or documentation from a foreign original 
+equipment manufacturer (OEM).
+
+
+\section{Outline Specifications}
+\begin{longtable}{@{}p{0.24\textwidth}p{0.70\textwidth}@{}}
+\caption{Outline Specifications of the Proposed Multi-Role Corvette}
+\label{tab:outline_specifications} \\
+
+\toprule
+\textbf{Parameter} & \textbf{Specification} \\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{Parameter} & \textbf{Specification} \\
+\midrule
+\endhead
+
+\bottomrule
+\endfoot
+
+% General Characteristics
+\multicolumn{2}{@{}l}{\textbf{General Characteristics}} \\
+\midrule
+
+Type &
+Multi-Role Corvette \\
+
+Role &
+Anti-Submarine Warfare, Anti-Surface Warfare, Air Defence,
+Maritime Surveillance, EEZ Patrol and Mine Warfare Support \\
+
+Displacement &
+3,500--4,000 t \\
+
+Length Overall &
+112--118 m \\
+
+Beam &
+15--17 m \\
+
+Draft &
+5.0--5.5 m \\
+
+Speed &
+26--28 knots (Maximum); 20 knots (Cruising) \\
+
+Range &
+4,000--5,000 nautical miles at 20 knots \\
+
+Endurance &
+20--30 days \\
+
+% Combat Capability
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Combat Capability}} \\
+\midrule
+
+Primary Mission &
+Multi-Role \\
+
+Secondary Missions &
+Maritime Security, Coastal Defence, Convoy Escort,
+Search \& Rescue, Humanitarian Assistance and Disaster Relief \\
+
+Operational Capability &
+Anti-Submarine Warfare, Anti-Surface Warfare,
+Local Area Air Defence and Mine Warfare Support \\
+
+Mission Flexibility &
+Modular payloads and future mission upgrades \\
+
+% Aviation Facilities
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Aviation Facilities}} \\
+\midrule
+
+Flight Deck &
+Capable of operating one medium naval helicopter \\
+
+Hangar &
+Enclosed hangar for one helicopter and UAV facilities \\
+
+% Mission Systems
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Mission Systems}} \\
+\midrule
+
+Mission Bay &
+Multi-purpose mission space for modular equipment \\
+
+Unmanned Systems &
+Provision for UAV, USV and AUV operations \\
+
+Boat Facilities &
+RHIB launch and recovery arrangement \\
+
+% Accommodation
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Accommodation}} \\
+\midrule
+
+Crew &
+70--90 personnel \\
+
+Mission Personnel &
+20--35 specialists \\
+
+Medical Facilities &
+Sickbay, isolation room and first aid facility \\
+
+% Propulsion
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Propulsion}} \\
+\midrule
+
+Type &
+CODAG \\
+
+Propulsion &
+Twin-shaft configuration \\
+
+Bow Thrusters &
+If required \\
+
+Power Generation &
+Diesel Gen Sets \\
+
+% Self Defence
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Self Defence and Survivability}} \\
+\midrule
+
+Weapons &
+Medium Calibre Naval Gun, Close-In Weapon System (CIWS),
+Surface-to-Air Missiles, Anti-Ship Missiles and Lightweight Torpedoes \\
+
+Electronic Systems &
+ESM Suite, Decoy Launchers, Electronic Countermeasures
+and Electro-Optical Fire Control \\
+
+% Design Considerations
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Design Considerations}} \\
+\midrule
+
+Standards &
+Naval Classification Rules and Naval Ship Code \\
+
+Stealth Design &
+Reduced Radar Cross Section, Infrared Signature Reduction
+and Low Acoustic Signature \\
+
+Modular Design &
+Reserved Space, Weight and Power Margins for future weapons
+and sensors \\
+
+Automation &
+High Platform Automation with Reduced Crew Requirements \\
+
+Redundancy &
+Enhanced System Redundancy \\
+
+Sea Keeping &
+Optimized for sustained operations in littoral and open-sea
+conditions up to Sea State 6 \\
+
+\end{longtable}
+
+
+
+\begin{figure}[htbp]
+    \centering
+
+    \begin{minipage}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{CHAPTER 1/QR CODE.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.68\textwidth}
+        \raggedright
+        \textit{Scan the QR code to access the digital copy of this chapter,
+        together with the LaTeX code, Excel calculations and reference bib.tex}.
+    \end{minipage}
+
+\end{figure}
+\clearpage
+\thispagestyle{empty}
+\null
+\newpage
+
+
+
+\clearpage
+\thispagestyle{empty}
+\null
+\newpage
+\bibliographystyle{IEEEtran}
+
+\bibliography{refernce}
+\clearpage
+
+\appendix
+\input{APPENDIX}
+\clearpage
+
+
+\end{document}
