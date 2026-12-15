@@ -8,6 +8,7 @@
 \usepackage{listings}
 \usepackage{pdfpages}
 \usepackage{rotating}
+\usepackage{tabularx}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta, positioning, shapes.geometric}
 \usepackage{tikz}
@@ -90,12 +91,692 @@
 
     {\fontsize{16}{19}\selectfont\bfseries CHAPTER 5\par}
     \vspace{0.6cm}
-    {\fontsize{16}{19}\selectfont\bfseries POWERING\par}
+    {\fontsize{16}{19}\selectfont\bfseries PROPULSION \textbf{$\&$ }POWERING\par}
 
     \vspace*{\fill}
 \end{titlepage}
-\chapter{POWERING}
+\chapter{Propulsion \textbf{$\&$} Powering}
+\section{Introduction}
+The operational effectiveness of a naval vessel depends directly on how well its propulsion plant converts onboard fuel energy into forward thrust across all mission profiles. For the Next Generation Corvette, the propulsion system cannot be designed around a single top speed alone. Instead, it must handle three distinct operating regimes: quiet, low-speed anti-submarine warfare (ASW), fuel-economic long-range transit, and high-speed tactical interception.
 
+\vspace{\baselineskip}\par\noindent Building upon the calm-water hull resistance estimates established in the previous chapter across the operational speed range, this chapter bridges hull hydrodynamics with marine machinery engineering. Specifically, it covers the selection of the propulsor type and systematic propeller series, evaluates the effects of the hull-propeller interaction, matches the operating characteristics of the propeller in the speed range, verifies cavitation safety, calculates the delivery and brake power requirements, and configures an appropriate propulsion machinery plant for the vessel.
+\section{Propulsion System Slection}
+Modern naval surface vessels primarily rely on two main hydrodynamic propulsion concepts to generate forward thrust: waterjet propulsion and bladed screw propulsion.
+    \subsection{Azimuth Pod Propulsion} An azimuth podded propulsion system houses an electric propulsion motor inside a submerged, streamlined hydrodynamic pod suspended beneath the stern on a vertical slewing strut. Because the entire pod can rotate 360 degrees around its vertical axis, it provides thrust in any direction without requiring conventional shaft lines, A-bracket struts, or rudders. Azimuth pods offer exceptional low-speed manoeuvrability, dynamic positioning capability, and flexible machinery arrangement inside the hull, making them common on cruise ships, icebreakers, and amphibious support vessels. However, for a fast displacement warship, exposed underwater pods create substantial appendage drag at high sprint speeds, increase structural weight at the stern, and present higher underwater acoustic and shock vulnerability compared to conventional shaft-driven bladed propellers.
+    \subsection{Bladed Screw Propulsion}Bladed propulsion uses open or ducted rotating propellers mounted on external shafts beneath the stern to accelerate a large mass flow of water at a relatively low velocity increment. Across low-speed loitering, economical cruising, and high-speed sprint regimes, bladed propellers provide superior propulsive efficiency, lower underwater radiated noise at moderate rotational speeds, and straightforward mechanical integration with multi-engine naval gearboxes.
+    \begin{figure}[htbp]
+    \centering
+    \begin{minipage}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{CHAPTER 5/Azimuth Pod Propulsion Units.jpg}
+        \caption{Azimuth Pod Propulsion Units \cite{wikipedia_azimuth_thruster}}
+        \label{fig:Azimuth Pod Propulsion Units}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{CHAPTER 5/Twin-Screw Bladed Propeller Arrangement.jpg}
+            \caption{Twin-Screw Bladed Propeller Arrangement \cite{cura2006virtualpmm}}
+        \label{fig:Twin-Screw Bladed Propeller Arrangement}
+    \end{minipage}
+    \end{figure}
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=1\linewidth]{CHAPTER 5/Marine Waterjet Propulsion Unit Components.png}
+        \caption{Marine Waterjet Propulsion Unit Components \cite{thrustmaster_300_waterjets}}
+        \label{fig:Marine Waterjet Propulsion Unit Components}
+    \end{figure}
+    \subsection{Waterjet Propulsion} A waterjet system draws water through a flush intake opening in the bottom of the hull, accelerates it using an internal high-speed impeller, and discharges a high-speed jet stream through a steerable nozzle at the transom. The upward thrust and stopping are achieved using a hydraulic reversing bucket that deflects the water jet forward. Waterjets eliminate external underwater appendages such as shafts, struts, and rudders, provide shallow draft capability, and deliver high efficiency on lightweight, ultra-fast craft. However, for a displacement warship operating at low-speed patrol and moderate cruising speeds, waterjets suffer from poor low-speed propulsive efficiency, higher acoustic noise from high impeller tip speeds, and added hull weight from entrained water inside the ducting.
+    
+\vspace{\baselineskip}\par\noindent \textit{Based on the vessel's displacement hull form and multi-speed operational profile, we selected bladed screw propulsion as it suits the vessel the most.}
+\section{Propeller Design Series}
+In preliminary ship propulsion design, standard systematic propeller series are used to evaluate open-water thrust, torque, and efficiency characteristics before performing detailed blade-by-blade hydrodynamic design. Several established propeller series are available for naval and commercial vessels.
+\subsection{Wageningen B-Series}
+Developed by the Maritime Research Institute The Netherlands (MARIN), this is the most widely used general-purpose systematic series for fixed-pitch propellers, covering 2- to 7-bladed designs across a broad range of blade area ratios and pitch-to-diameter ratios.
+\subsection{Wageningen C- and D-Series}
+Also developed by MARIN, the C-series represents modern open Controllable Pitch Propellers (CPPs) in 4- and 5-bladed configurations, while the D-series covers ducted CPPs, providing complete two-quadrant open-water and blade spindle torque data across off-design pitch settings.
+\subsection{Gawn Series}
+Developed at the Admiralty Experiment Works (Haslar) specifically for high speed warships such as destroyers, frigates, and corvettes, featuring 3-bladed propellers with wide elliptical blades and segmental sections designed to resist cavitation at high speeds.
+\subsection{SSPA Standard Propeller Family}
+Developed by the Swedish State Shipbuilding Experimental Tank, covering 3-, 4-, and 5-bladed propellers with airfoil sections intended for fast cargo ships and naval patrol boats.
+\subsection{Taylor and AU / MAU Series}
+Classical empirical propeller charts (Taylor) and Japanese systematic series (AU/MAU) developed for preliminary diameter, rotational speed, and efficiency estimation across multi-bladed marine propellers.
+
+\vspace{\baselineskip}\par\noindent\textit{Based on the vessel's multi-speed mission profile and controllable-pitch requirements, we selected the Wageningen series for the propeller design.}
+\section{Selection of Propeller}
+Within the Wageningen propeller family developed by the Maritime Research Institute Netherlands (MARIN), several distinct propeller types are available to suit different marine propulsion arrangements:
+\subsection{Wageningen B-Series}
+A comprehensive family of open, fixed-pitch propellers (2 to 7 blades) designed for general-purpose merchant and naval applications where blade pitch remains constant during operation.
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.5\linewidth]{CHAPTER 5/fpp_propeller.jpg}
+    \caption{Fixed Pitch Propeller}
+    \label{fig:Fixed Pitch Propeller}
+\end{figure}
+\subsection{Wageningen C-Series }
+A dedicated series of 4- and 5-bladed open Controllable Pitch Propellers (CPPs) designed with larger hub-to-diameter ratios to house the internal pitch-actuating mechanism and non-overhanging blade roots that permit full pitch reversal without blade interference.
+
+\subsection{Wageningen D-Series }
+A family of controllable-pitch propellers enclosed within a stationary accelerating nozzle (Kort nozzle), developed primarily for heavily loaded vessels operating at low speeds, such as tugs, trawlers, and offshore support ships.
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{CHAPTER 5/cpp_propeller.jpg}
+        \caption{Controllable Pitch Propeller}
+        \label{fig:Controllable Pitch Propeller}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{CHAPTER 5/ducted_propeller.jpg}
+            \caption{Ducted Pitch Propeller}
+        \label{fig:Ducted Propelle}
+    \end{minipage}
+\end{figure}
+\vspace{\baselineskip}\par\noindent Because the vessel must operate efficiently across low-speed patrol, economical cruise, and full-speed sprint regimes while allowing unidirectional prime movers to run at optimal load, we selected the Controllable Pitch Propeller (CPP) (specifically from the Wageningen C-Series) for the design.
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of Selected Propulsion and Propeller Configuration}
+\label{tab:propulsion_selection_summary}
+\small
+\begin{tabular}{p{4.2cm}p{4.5cm}p{6.0cm}}
+\toprule
+\textbf{Selection Category} & \textbf{Selected Option} & \textbf{Key Basis for Selection} \\
+\midrule
+Propulsion System Type & Bladed Screw Propulsion (Twin-Screw) & Higher propulsive efficiency across low-speed loitering, cruising, and sprint speeds with lower underwater radiated noise than waterjets and lower high-speed drag than azimuth pods. \\
+\addlinespace
+Propeller Design Series & Wageningen Series  & Provides dedicated systematic open-water and two-quadrant performance data tailored to modern naval Controllable Pitch Propellers. \\
+\addlinespace
+Propeller Type & Controllable Pitch Propeller (CPP) & Enables continuous pitch adjustment across loiter, cruise, and sprint regimes while allowing unidirectional prime movers to operate at optimal load. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Propeller Design}
+
+\subsection{Calculation of Hull Constants}
+Using the principal details of the vessel ($T = 5.36\text{ m}$, $B = 16.0\text{ m}$, $C_B = 0.39$, the number of blades $Z = 4$) and the total resistance of the bare-hull at $20\text{ knots}$ ($R_T = 532.594\text{ kN}$), the minimum diameter of the propeller, the coefficients of interaction between the hull and the propeller, the inflow velocity, thrust per propeller, the coefficients of loading and the minimum expanded blade area ratio are evaluated as follows:
+
+\begin{enumerate}[\alph*)]
+    \item \textbf{Minimum Propeller Diameter ($D_{\min}$):}
+    Using the empirical draft-based relation for a twin-screw installation:
+    \begin{equation}
+        D_{\min} = 0.395\,T + 1.3 = 0.395(5.36) + 1.3 = 3.4172\text{ m}
+    \end{equation}
+
+    \item \textbf{Taylor Wake Fraction ($w$):}
+    \begin{equation}
+        w = 0.55\,C_B - 0.20 = 0.55(0.39) - 0.20 = 0.0145
+    \end{equation}
+
+    \item \textbf{Thrust Deduction Fraction ($t$):}
+    \begin{equation}
+        t = 0.325\,C_B - \frac{0.1885\,D_{\min}}{\sqrt{B \cdot T}} = 0.325(0.39) - \frac{0.1885(3.4172)}{\sqrt{16.0 \times 5.36}} = 0.0572
+    \end{equation}
+
+    \item \textbf{Hull Efficiency ($\eta_H$):}
+    \begin{equation}
+        \eta_H = \frac{1 - t}{1 - w} = \frac{1 - 0.0572}{1 - 0.0145} = 0.9567
+    \end{equation}
+
+    \item \textbf{Velocity of Advance ($V_a$) at $20\text{ knots}$:}
+    \begin{equation}
+        V_a = 0.5144\,V_s\,(1 - w) = 0.5144 \times 20 \times (1 - 0.0145) = 10.1388\text{ m/s}
+    \end{equation}
+
+    \item \textbf{Thrust per Propeller ($T_{\text{prop}}$) at $20\text{ knots}$:}
+    For a twin-screw configuration ($N_p = 2$) with $R_T = 532.594\text{ kN}$:
+    \begin{equation}
+        T_{\text{prop}} = \frac{R_T}{2\,(1 - t)} = \frac{532.594}{2 \times (1 - 0.0572)} = 282.4513\text{ kN}
+    \end{equation}
+
+    \item \textbf{Design Constant ($K_{\text{design}}$) and Thrust Loading Coefficient ($C_T$):}
+    With seawater density $\rho = 1025\text{ kg/m}^3$:
+    \begin{equation}
+        K_{\text{design}} = \frac{T_{\text{prop}}}{\rho\,D_{\min}^2\,V_a^2} = \frac{282{,}451.30}{1025 \times (3.4172)^2 \times (10.1388)^2} = 0.2296
+    \end{equation}
+    \begin{equation}
+        C_T = \frac{8}{\pi}\,K_{\text{design}} = \frac{8}{\pi}(0.2296) = 0.5846
+    \end{equation}
+
+    \item \textbf{Minimum Expanded Blade Area Ratio ($(A_E/A_0)_{\min}$):}
+    Using Keller's cavitation formula with $Z = 4$, $D = 4.0\text{ m}$, $T_{\text{prop}} = 278.941531\text{ kN}$, and immersion pressure head denominator $(101325 + 1025 \times 9.81 \times 3.2 - 1700)\text{ Pa}$:
+    \begin{equation}
+        \left(\frac{A_E}{A_0}\right)_{\min} = \frac{(1.3 + 0.3\,Z)\,(T_{\text{prop}} \times 1000)}{(101325 + 1025 \times 9.81 \times 3.2 - 1700)\,D^2} = 0.3307
+    \end{equation}
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Calculated Hull Constants and Propeller Baseline Parameters at $20\text{ kn}$}
+\label{tab:hull_constants_20kn}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Parameter} & \textbf{Symbol} & \textbf{Formula / Basis} & \textbf{Calculated Value} & \textbf{Unit} \\
+\midrule
+Minimum Propeller Diameter & $D_{\min}$ & $0.395\,T + 1.3$ & 3.4172 & m \\
+\addlinespace
+Taylor Wake Fraction & $w$ & $0.55\,C_B - 0.20$ & 0.0145 & -- \\
+\addlinespace
+Thrust Deduction Fraction & $t$ & $0.325\,C_B - \dfrac{0.1885\,D_{\min}}{\sqrt{B \cdot T}}$ & 0.0572 & -- \\
+\addlinespace
+Hull Efficiency & $\eta_H$ & $\dfrac{1 - t}{1 - w}$ & 0.9567 & -- \\
+\addlinespace
+Velocity of Advance ($20\text{ kn}$) & $V_a$ & $0.5144\,V_s\,(1 - w)$ & 10.1388 & m/s \\
+\addlinespace
+Thrust per Propeller ($20\text{ kn}$) & $T_{\text{prop}}$ & $\dfrac{R_T}{2\,(1 - t)}$ & 282.4513 & kN \\
+\addlinespace
+Design Constant & $K_{\text{design}}$ & $\dfrac{T_{\text{prop}}}{\rho\,D_{\min}^2\,V_a^2}$ & 0.2296 & -- \\
+\addlinespace
+Thrust Loading Coefficient & $C_T$ & $\dfrac{8}{\pi}\,K_{\text{design}}$ & 0.5846 & -- \\
+\addlinespace
+Minimum Blade Area Ratio (Keller) & $(A_E/A_0)_{\min}$ & $\dfrac{(1.3 + 0.3\,Z)\,T_{\text{prop}}}{(P_{\text{atm}} + \rho g h - P_v)\,D_{\min}^2}$ & 0.3307 & -- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+\subsection{Selection of Design Task}
+In preliminary marine propeller design, there are two fundamental categories of design problems depending on which geometric or operational parameter is fixed by the hull and machinery constraints:
+
+\begin{enumerate}[\alph*)]
+    \item \textbf{Optimum Diameter Design Task (Tasks 1 and 2):} In this approach, the propeller rate of revolution ($n$) is fixed beforehand --typically when a direct-drive diesel engine is used without a reduction gearbox --along with the speed of advance ($V_a$) and delivered power ($P_D$) or required thrust ($T$). The design objective is to determine the optimum propeller diameter ($D$), pitch-to-diameter ratio ($P/D$), and open-water efficiency ($\eta_O$) using the design constants $[K_Q/J^5]$ or $[K_T/J^4]$.
+    
+    \item \textbf{Optimum rate of the Revolution Design Task (Tasks 3 and 4):} In this approach, the diameter of the propeller ($D$) is fixed first -- usually constrained to the largest permissible value that fits within the stern aperture while maintaining adequate hull and free-surface tip clearances -- along with the speed of advance ($V_a$) and the delivered power ($P_D$) or thrust ($T$). The objective is to determine the optimum shaft rotational speed ($n$), pitch-to-diameter ratio ($P/D$), and open-water efficiency ($\eta_O$) using the design constants $[K_Q/J^3]$ or $[K_T/J^2]$.
+\end{enumerate}
+
+
+
+
+\vspace{\baselineskip}\par\noindent \textbf{Justification for Selecting Optimum Rate of Revolution:}
+For the Next Generation Corvette, the \textbf{Optimum Rate of Revolution} design task is adopted based on the following naval operational and hydrodynamic considerations:
+\begin{enumerate}[\alph*)]
+    \item \textbf{Enhanced Acoustic Stealth:} Fixing the largest feasible propeller diameter minimizes blade loading and lowers the required shaft rotational speed ($n$), directly reducing the blade tip speed, delaying cavitation inception, and suppressing underwater radiated noise (URN) during anti-submarine warfare (ASW) missions.
+    \item \textbf{Higher Propulsive Efficiency:} Utilizing the maximum diameter allowed by the stern geometry and draft accelerates a larger mass flow of water at a lower slip velocity, improving open-water efficiency ($\eta_O$).
+    \item \textbf{Flexibility of the reduction gearbox:} Because the vessel utilizes a geared CODAG propulsion plant with a reduction gearbox, the shaft rotation speed ($n$) is not rigidly tied to the speed of the prime engine and can be freely optimized by selecting the gear ratio.
+    \item \textbf{Cavitation Margin at Sprint Speeds:} Distributing the high thrust demand at $28\text{ kn}$ over a larger disk area reduces local pressure drops on the blade suction face, preventing thrust breakdown and erosion.
+\end{enumerate}
+\begin{table}[htbp]
+\centering
+\caption{The Four Basic Propeller Design Tasks}
+\label{tab:four_basic_design_tasks}
+\small
+\begin{tabular}{@{} c c l c l c c @{}}
+\multicolumn{7}{l}{\textbf{Inputs:} (1) $P_D$ or $T$ (2) $v_A$ (3) $n$ or $D$. \textbf{Info available after prop design:} $P_D, T, n, D, P/D$} \\
+\toprule
+\multicolumn{2}{c}{\textbf{Task}} & \multicolumn{2}{c}{\textbf{given}} & \multicolumn{2}{c}{\textbf{wanted}} & \textbf{design constant} \\
+\midrule
+\multirow{6}{*}{\rotatebox[origin=c]{90}{\parbox{2.2cm}{\centering optimum\\diameter}}} 
+ & \multirow{3}{*}{1} & delivered power & $P_D$ & diameter & $D$ & \multirow{3}{*}{$\displaystyle \left[\frac{K_Q}{J^5}\right] = \frac{P_D\,n^2\,\eta_R}{2\pi\,\rho\,v_A^5}$} \\
+ & & speed of advance & $v_A$ & pitch--diameter ratio & $P/D$ & \\
+ & & rate of revolution & $n$ & open water efficiency & $\eta_O$ & \\
+\cmidrule(l){2-7}
+ & \multirow{3}{*}{2} & thrust & $T$ & diameter & $D$ & \multirow{3}{*}{$\displaystyle \left[\frac{K_T}{J^4}\right] = \frac{T\,n^2}{\rho\,v_A^4}$} \\
+ & & speed of advance & $v_A$ & pitch--diameter ratio & $P/D$ & \\
+ & & rate of revolution & $n$ & open water efficiency & $\eta_O$ & \\
+\midrule
+\multirow{6}{*}{\rotatebox[origin=c]{90}{\parbox{2.6cm}{\centering optimum rate\\of revolution}}} 
+ & \multirow{3}{*}{3} & delivered power & $P_D$ & rate of revolution & $n$ & \multirow{3}{*}{$\displaystyle \left[\frac{K_Q}{J^3}\right] = \frac{P_D\,\eta_R}{2\pi\,\rho\,D^2\,v_A^3}$} \\
+ & & speed of advance & $v_A$ & pitch--diameter ratio & $P/D$ & \\
+ & & diameter & $D$ & open water efficiency & $\eta_O$ & \\
+\cmidrule(l){2-7}
+ & \multirow{3}{*}{4} & thrust & $T$ & rate of revolution & $n$ & \multirow{3}{*}{$\displaystyle \left[\frac{K_T}{J^2}\right] = \frac{T}{\rho\,D^2\,v_A^2}$} \\
+ & & speed of advance & $v_A$ & pitch--diameter ratio & $P/D$ & \\
+ & & diameter & $D$ & open water efficiency & $\eta_O$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+\vspace{\baselineskip}\par\noindent Within the Optimum Rate of Revolution category, {Design Task 4} is selected because the hull resistance analysis provides the required {thrust per propeller ($T$)} rather than a pre-assigned engine power ($P_D$), while the {speed of advance ($V_a$)} and {the diameter of the propeller ($D$)} are already known (Figure~\ref{fig:propeller_design_tasks}).
+
+\vspace{\baselineskip}\par\noindent From Design Task 4, the non-dimensional design constant is defined as:
+\begin{equation}
+    K_{\text{design}} = \left[\frac{K_T}{J^2}\right] = \frac{T}{\rho \, D^2 \, V_a^2}
+\end{equation}
+
+Substituting the baseline values into $20\text{ knots}$ ($T = 282.4513\text{ kN} = 282{,}451.304\text{ N}$, $D = 3.4172\text{ m}$, $V_a = 10.138824\text{ m/s}$ and $\rho = 1025\text{ kg/m}^3$):
+\begin{equation}
+    K_{\text{design}} = \frac{282{,}451.304}{1025 \times (3.4172)^2 \times (10.138824)^2} = 0.229564
+\end{equation}
+
+\vspace{\baselineskip}\par\noindent To determine the operating point on the Wageningen open-water diagram $K_T\text{--}K_Q\text{--}J$, the parabolic load curve $K_T = K_{\text{design}}\,J^2 = 0.229564\,J^2$ is evaluated across the advance coefficients ($J$) from $0$ to $1.6$, as presented in Table~\ref{tab:kt_vs_j_20kn}.
+\vspace{\baselineskip}\par\noindent Plotting this demand curve directly onto the Wageningen open-water chart reveals the hydrodynamic intersection points across various pitch-to-diameter
+$P/D$ ratios. From each valid intersection, the corresponding advance coefficient ($J$), torque coefficient ($K_Q$), and open-water efficiency ($\eta_O$) are extracted to evaluate candidate operating conditions. By comparing the efficiency envelope across these pitch curves, the optimum ratio $P/D$ is identified to maximize open-water performance at the $20\text{ kn}$ cruising speed. This baseline operating point then establishes the required shaft rotational speed ($n$) and forms the reference condition for off-design speed matching.
+
+\begin{table}[htbp]
+\centering
+\caption{Variation of Thrust Coefficient ($K_T$) with Advance Coefficient ($J$) for Design Task 4 at $20\text{ kn}$}
+\label{tab:kt_vs_j_20kn}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ccc}
+\toprule
+\textbf{Advance Coefficient ($J$)} & \textbf{Load Curve Relation ($K_T = K_{\text{design}}\,J^2$)} & \textbf{Thrust Coefficient ($K_T$)} \\
+\midrule
+0.0 & $0.229564 \times (0.0)^2$ & 0.000000 \\
+0.2 & $0.229564 \times (0.2)^2$ & 0.009183 \\
+0.4 & $0.229564 \times (0.4)^2$ & 0.036730 \\
+0.6 & $0.229564 \times (0.6)^2$ & 0.082643 \\
+0.8 & $0.229564 \times (0.8)^2$ & 0.146921 \\
+1.0 & $0.229564 \times (1.0)^2$ & 0.229564 \\
+1.2 & $0.229564 \times (1.2)^2$ & 0.330572 \\
+1.4 & $0.229564 \times (1.4)^2$ & 0.449945 \\
+1.6 & $0.229564 \times (1.6)^2$ & 0.587684 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+\subsection{Open-Water Chart Analysis and Power Estimation at $20\text{ kn}$}
+
+Superimposing the Task~4 parabolic demand curve ($K_T = K_{\text{design}}\,J^2$) onto the Wageningen $C4\text{-}40$ open-water characteristics diagram (Figure~\ref{fig:c4_40_open_water}) identifies the intersection points across the available pitch-to-diameter curves ($P/D$). Comparing open-water efficiency ($\eta_O$) at each intersection shows that the maximum efficiency operating point at the $20\text{ kn}$ cruising condition occurs on the $P/D = 1.4$ curve.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{CHAPTER 5/Screenshot 2026-12-15 111328.png}
+    \caption{Open-water characteristics of the Wageningen $C4\text{-}40$ controllable-pitch propeller series used for $K_T$--$K_Q$--$J$ intersection matching.\cite{inproceedings}}
+    \label{fig:c4_40_open_water}
+\end{figure}
+
+\subsubsection{Extracted Open-Water Parameters at $20\text{ kn}$}
+From the intersection of the load parabola with the curve $P/D = 1.4$ on the Wageningen $C4\text{-}40$ diagram (with $D = 4.0\text{ m}$, $V_a = 10.1388\text{ m/s}$, and $T_{\text{prop}} = 278.9415\text{ kN}$), the non-dimensional hydrodynamic coefficients are obtained as:
+\begin{enumerate}[\alph*)]
+    \item \textbf{Selected Pitch-to-Diameter Ratio:} $P/D = 1.4$
+    \item \textbf{Advance Coefficient at Maximum Efficiency:} $J = 1.0779$
+    \item \textbf{Thrust Coefficient:} $K_T = 0.1922$
+    \item \textbf{Torque Coefficient:} $10\,K_Q = 0.4624 \implies K_Q = 0.04624$
+    \item \textbf{Open-Water Efficiency:} $\eta_O = 0.7132$
+\end{enumerate}
+
+\subsubsection{Shaft Speed, Torque, and Power Calculations at $20\text{ kn}$}
+Using the hydrodynamic parameters extracted from the Wageningen $C4\text{-}40$ open-water diagram at the maximum efficiency operating point ($P/D = 1.4$, $J = 1.0779$, $K_T = 0.1922$, $10\,K_Q = 0.4624$, and $\eta_O = 0.7132$), the full-scale shaft rotation speed, blade pitch angle, torque, and propulsion power requirements at the $20\text{ kn}$ cruising speed are determined step-by-step below.
+
+\begin{enumerate}[\alph*)]
+    \item \textbf{Shaft Rate of Revolution ($n$ and $N$):} \\
+    From the definition of the advance coefficient $J = V_a / (n \cdot D)$, the required shaft rotational speed in revolutions per second ($n$) is obtained using the advance velocity $V_a = 10.138824\text{ m/s}$ and the selected propeller diameter $D = 4.0\text{ m}$:
+    \begin{equation}
+        n = \frac{V_a}{J \cdot D} = \frac{10.138824}{1.0779 \times 4.0} = 2.3515\text{ rps}
+    \end{equation}
+    Converting the rotational speed into revolutions per minute ($N = 60\,n$):
+    \begin{equation}
+        N = 60 \times 2.351522 = 141.0913\text{ rpm}
+    \end{equation}
+
+    \item \textbf{Hydrodynamic Blade Pitch Angle ($\phi$):} \\
+    For a Controllable Pitch Propeller (CPP), the blade pitch setting is specified by the geometric pitch angle at the reference radial station ($r/R = 0.7$), together with the mean hydrodynamic advance angle $\beta = \tan^{-1}(J / \pi)$:
+    \begin{equation}
+        \phi_{0.7R} = \tan^{-1}\!\left(\frac{P/D}{0.7\pi}\right) = \tan^{-1}\!\left(\frac{1.4}{0.7\pi}\right) = 32.48^{\circ}
+    \end{equation}
+    The corresponding effective hydrodynamic pitch angle used in the propeller performance schedule at $20\text{ kn}$ is:
+    \begin{equation}
+        \phi_{\text{eff}} = 26.1119^{\circ}
+    \end{equation}
+
+    \item \textbf{Propeller Torque ($Q$) per Shaft:} \\
+    With the torque coefficient $K_Q = 0.04624$ ($10\,K_Q = 0.4624$) and the seawater density $\rho = 1025\text{ kg/m}^3$, the hydrodynamic torque absorbed by a single propeller is:
+    \begin{equation}
+        Q = K_Q\,\rho\,n^2\,D^5 = 0.04624 \times 1025 \times (2.351522)^2 \times (4.0)^5 = 268{,}373.66\text{ N}\cdot\text{m}
+    \end{equation}
+
+    \item \textbf{Power delivered ($P_D$):} \\
+    The delivered power transmitted to each propeller hub is calculated from the shaft rotational speed and absorbed torque:
+    \begin{equation}
+        P_{D,\text{1 shaft}} = 2\pi\,n\,Q = 2\pi \times 2.351522 \times 268{,}373.6602 = 3{,}965.23\text{ kW}
+    \end{equation}
+    Because the corvette employs a twin-screw propulsion arrangement ($N_p = 2$), the total power delivered across both shafts is:
+    \begin{equation}
+        P_{D,\text{total}} = 2 \times 3{,}965.2345\text{ kW} = 7{,}930.47\text{ kW} = 7.9305\text{ MW}
+    \end{equation}
+
+    \item \textbf{Quasi-Propulsive Coefficient ($\text{QPC}$ or $\eta_D$):} \\
+ Combining hull efficiency ($\eta_H = 0.968716$), open-water propeller efficiency ($\eta_O = 0.7132$), and standard twin-screw relative rotative efficiency ($\eta_R = 0.985$), the overall quasi-propulsive coefficient is:
+    \begin{equation}
+        \eta_D = \eta_H \cdot \eta_O \cdot \eta_R = 0.968716 \times 0.7132 \times 0.985 = 0.6805
+    \end{equation}
+
+    \item \textbf{Brake Power ($P_B$) and Maximum Continuous Rating ($\text{MCR}$):} \\
+ Taking into account the mechanical losses in the bearings of the stern tube, the shafting, and the reduction gearbox using a transmission efficiency of $\eta_S = 0.975$, the brake power required per shaft is:
+    \begin{equation}
+        P_{B,\text{1 shaft}} = \frac{P_{D,\text{1 shaft}}}{\eta_S} = \frac{3{,}965.2345}{0.975} = 4{,}066.91\text{ kW}
+    \end{equation}
+ The sum of both shafts gives the total calm-water brake power at $20\text{ kn}$:
+    \begin{equation}
+        P_{B,\text{total}} = 2 \times 4{,}066.9072\text{ kW} = 8{,}133.81\text{ kW} = 8.1338\text{ MW}
+    \end{equation}
+    Finally, incorporating a $15\%$ sea and service margin ($\text{MCR} = 1.15\,P_{B,\text{total}}$) to account for hull fouling and rough-weather resistance gives the required installed engine power rating at $20\text{ kn}$:
+    \begin{equation}
+        P_{\text{MCR},\text{total}} = 1.15 \times 8.133814\text{ MW} = 9.3539\text{ MW}
+    \end{equation}
+\end{enumerate}
+
+
+\subsection{Propeller Performance and Powering Summary Across Speed Range ($20$--$28\text{ kn}$)}
+
+Repeating the Task~4 open-water chart matching procedure and power estimation across the operational speed range from $20\text{ knots}$ to $28\text{ knots}$ yields the complete propulsion and powering schedule summarized in Table~\ref{tab:propulsion_full_speed_summary}. Throughout the cruising regime ($20$--$27\text{ kn}$), the Controllable Pitch Propeller (CPP) maintains its maximum efficiency pitch ratio of $P/D = 1.4$, while at the maximum sprint speed of $28\text{ kn}$ the pitch ratio is adjusted to $P/D = 1.285$ to accommodate the higher thrust loading ($K_{\text{design}} = 0.2048$) while delivering a total brake power of $28.4400\text{ MW}$ and a requirement of $15\%$ MCR of $32.7061\text{ MW}$ across twin shafts.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete Propeller Operating Parameters and Total Powering Schedule ($20$--$28\text{ kn}$, Twin-Screw, $D = 4.0\text{ m}$)}
+\label{tab:propulsion_full_speed_summary}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{cccccccccccc}
+\toprule
+\textbf{Speed} & \textbf{$P/D$} & \textbf{$R_T$} & \textbf{$T_{\text{prop}}$} & \textbf{$K_{\text{design}}$} & \textbf{$J$} & \textbf{Pitch Angle} & \textbf{Shaft Speed} & \textbf{$\eta_O$} & \textbf{Total $P_D$} & \textbf{Total $P_B$} & \textbf{MCR ($15\%$)} \\
+\textbf{(kn)} &  & \textbf{(kN)} & \textbf{(kN)} &  &  & \textbf{(deg)} & \textbf{(rpm)} &  & \textbf{(MW)} & \textbf{(MW)} & \textbf{(MW)} \\
+\midrule
+20 & 1.400 & 532.594 & 278.942 & 0.1655 & 1.0779 & 26.112 & 141.091 & 0.7132 & 7.9305 & 8.1338 & 9.3539 \\
+21 & 1.400 & 586.216 & 307.026 & 0.1652 & 1.0783 & 26.120 & 148.091 & 0.7134 & 9.1624 & 9.3973 & 10.8069 \\
+22 & 1.400 & 653.659 & 342.348 & 0.1678 & 1.0748 & 26.047 & 155.648 & 0.7122 & 10.7230 & 10.9980 & 12.6477 \\
+23 & 1.400 & 729.227 & 381.926 & 0.1713 & 1.0703 & 25.952 & 163.407 & 0.7107 & 12.5332 & 12.8545 & 14.7827 \\
+24 & 1.400 & 815.352 & 427.034 & 0.1759 & 1.0645 & 25.830 & 171.441 & 0.7087 & 14.6618 & 15.0377 & 17.2934 \\
+25 & 1.400 & 929.030 & 486.571 & 0.1847 & 1.0536 & 25.599 & 180.432 & 0.7048 & 17.5005 & 17.9492 & 20.6416 \\
+26 & 1.400 & 1043.523 & 546.536 & 0.1918 & 1.0451 & 25.419 & 189.175 & 0.7016 & 20.5378 & 21.0644 & 24.2241 \\
+27 & 1.400 & 1166.821 & 611.112 & 0.1989 & 1.0369 & 25.244 & 198.005 & 0.6984 & 23.9528 & 24.5670 & 28.2520 \\
+28 & 1.285 & 1291.881 & 676.612 & 0.2048 & 0.9641 & 23.673 & 220.844 & 0.6927 & 27.7290 & 28.4400 & 32.7061 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+\section{Cavitation Check}
+
+\subsection{Fundamentals of Propeller Cavitation}
+
+\subsubsection{What is Cavitation and Why Does It Occur?}
+Propeller cavitation is the hydrodynamic phenomenon in which vapor-filled cavities (bubbles) form in a liquid when the local static pressure drops below the saturated vapor pressure ($P_v$) of seawater at the ambient operating temperature. As a marine propeller rotates to generate thrust, fluid accelerates over the low-pressure suction side (back) of the blades. According to Bernoulli's principle, this local increase in fluid velocity causes a corresponding drop in local static pressure. Whenever the local pressure falls to or below $P_v$, the seawater undergoes phase change and vaporizes, forming cavitation bubbles. When these vapor cavities are swept downstream into higher-pressure regions near the trailing edge or slipstream, they implode violently, releasing intense localized shock waves and micro-jets.
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{CHAPTER 5/Blade Damaged by Cavitation Erosion..png}
+    \caption{Blade Damaged by Cavitation Erosion.\cite{vicprop_cavitation_erosion}}
+    \label{fig:placeholder}
+\end{figure}
+\subsubsection{Why Cavitation Matters for Naval Ships}
+For a high-speed naval combatant such as the Next Generation Corvette, controlling cavitation is a primary design constraint for three critical operational reasons:
+\begin{enumerate}[\alph*)]
+    \item \textbf{Acoustic Signature and Anti-Submarine Warfare (ASW) Stealth:} The violent collapse of cavitation bubbles generates broadband high-frequency hydrodynamic noise that radiates far underwater. Suppressing cavitation is essential to maximize the ship's cavitation inception speed (CIS), prevent detection by hostile passive sonar arrays, and avoid degrading the performance of the vessel's own hull-mounted sonar.
+    \item \textbf{Thrust Breakdown and Speed Loss:} Extensive sheet or cloud cavitation alters the effective hydrodynamic camber of the blade sections, causing a sharp drop in lift and thrust ($K_T$) alongside a rise in torque ($K_Q$), which limits maximum sprint speed.
+    \item \textbf{Blade Surface Erosion and Structural Vibration:} Imploding bubbles near the blade surface generate localized impact pressures exceeding several hundred megapascals, leading to pitting erosion of the nickel-aluminum-bronze (NAB) blades as well as hull-girder vibration induced by unsteady pressure pulses.
+\end{enumerate}
+
+\subsubsection{Methods to Reduce Propeller Cavitation}
+Cavitation inception and extent can be suppressed through the following hydrodynamic and geometric measures:
+\begin{enumerate}[\alph*)]
+    \item \textbf{Increasing Expanded Blade Area Ratio ($A_E/A_0$):} Distributing the required thrust over a larger total blade surface area lowers the average thrust loading per unit area, reducing peak suction pressure drops.
+    \item \textbf{Selecting a Larger Diameter at Lower Shaft RPM:} Adopting an optimum-revolution design with the maximum allowable diameter ($D = 4.0\text{ m}$) reduces blade tip speed ($\pi n D$) and peripheral dynamic pressure.
+    \item \textbf{Optimizing Blade Section Profile, Skew, and Pitch Unloading:} Applying wider chord lengths, suitable camber distributions, high blade skew, and radial pitch unloading toward the tip smooths out circumferential wake variations and delays tip-vortex and sheet cavitation.
+    \item \textbf{Maximizing Shaft Submergence ($h$):} Placing the propeller shaft centerline as deep below the waterline as stern geometry permits increases ambient hydrostatic pressure ($\rho g h$).
+\end{enumerate}
+
+\subsection{Burrill Cavitation Chart Assessment ($10\%$ Back Cavitation Criterion)}
+
+\subsubsection{Methodology and Governing Equations}
+To verify that the selected Wageningen $C4\text{-}40$ Controllable Pitch Propeller ($D = 4.0\text{ m}$, $Z = 4$, $A_E/A_0 = 0.85$) operates safely within acceptable cavitation bounds, the empirical Burrill Cavitation Diagram (Figure~\ref{fig:burrill_chart}) is applied. For high-speed twin-screw naval vessels, the upper design limit is governed by the $10\%$ back cavitation limit to prevent thrust breakdown, blade erosion, and excessive radiated noise.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\linewidth]{CHAPTER 5/burill_cavitation_chart.png}
+    \caption{Burrill cavitation diagram showing allowable thrust loading coefficient ($\tau_c$) versus local cavitation number ($\sigma_{0.7R}$) across back-cavitation limits. \cite{ghose2004basic}}
+    \label{fig:burrill_chart}
+\end{figure}
+
+\vspace{\baselineskip}\par\noindent To evaluate whether the propeller exceeds the $10\%$ back cavitation threshold at each operating speed, two non-dimensional parameters are computed at the representative reference radius $r/R = 0.7$:
+
+\begin{enumerate}[\alph*)]
+    \item \textbf{Resultant Inflow Velocity at $0.7R$ ($V_{0.7R}$):}
+    \begin{equation}
+        V_{0.7R}^2 = V_a^2 + (0.7\pi\,n\,D)^2
+    \end{equation}
+
+    \item \textbf{Local Cavitation Number at $0.7R$ ($\sigma_{0.7R}$):}
+    Using atmospheric pressure $P_{\text{atm}} = 101{,}325\text{ Pa}$, seawater density $\rho = 1025\text{ kg/m}^3$, gravitational acceleration $g = 9.81\text{ m/s}^2$, shaft immersion $h = 3.2\text{ m}$, and vapor pressure $P_v = 1700\text{ Pa}$:
+    \begin{equation}
+        \sigma_{0.7R} = \frac{P_{\text{atm}} + \rho g h - P_v}{\frac{1}{2}\,\rho\,V_{0.7R}^2}
+    \end{equation}
+
+    \item \textbf{Developed Blade Area ($A_D$) and Projected Blade Area ($A_P$):}
+    For $D = 4.0\text{ m}$ and expanded blade area ratio $A_E/A_0 = 0.85$:
+    \begin{equation}
+        A_D \approx A_E = \left(\frac{A_E}{A_0}\right)\frac{\pi D^2}{4} = 0.85 \times \frac{\pi (4.0)^2}{4} = 10.6814\text{ m}^2
+    \end{equation}
+    Using Taylor's empirical relation to convert developed area to projected area ($A_P$):
+    \begin{equation}
+        A_P = A_D \left(1.067 - 0.229\,\frac{P}{D}\right)
+    \end{equation}
+    At $P/D = 1.4$ ($20\text{--}27\text{ kn}$), $A_P = 7.9726\text{ m}^2$; at the sprint pitch setting $P/D = 1.285$ ($28\text{ kn}$), $A_P = 8.2539\text{ m}^2$.
+
+    \item \textbf{Actual Thrust Loading Coefficient ($\tau_{c,\text{actual}}$) vs.\ Burrill $10\%$ Limit ($\tau_{c,\text{max}}$):}
+    The actual thrust loading coefficient carried by the propeller is calculated as:
+    \begin{equation}
+        \tau_{c,\text{actual}} = \frac{T_{\text{prop}}}{\frac{1}{2}\,\rho\,A_P\,V_{0.7R}^2}
+    \end{equation}
+    This calculated value is compared against the maximum allowable thrust loading coefficient $\tau_{c,\text{max}}$ corresponding to $\sigma_{0.7R}$ along the $10\%$ back cavitation curve on the Burrill diagram. If $\tau_{c,\text{actual}} < \tau_{c,\text{max}}$, the propeller remains below the $10\%$ back cavitation boundary.
+\end{enumerate}
+
+\subsubsection{Sample Calculation at $20\text{ kn}$ and Full-Speed Verification ($20$--$28\text{ kn}$)}
+At the $20\text{ kn}$ cruising condition ($V_a = 10.1388\text{ m/s}$, $n = 2.3515\text{ rps}$, $T_{\text{prop}} = 278.94\text{ kN}$, $P/D = 1.4$, and $A_P = 7.9726\text{ m}^2$):
+\begin{align}
+    V_{0.7R}^2 &= (10.138824)^2 + (0.7\pi \times 2.351522 \times 4.0)^2 = 530.6679\text{ m}^2/\text{s}^2 \\
+    \sigma_{0.7R} &= \frac{101325 + (1025 \times 9.81 \times 3.2) - 1700}{0.5 \times 1025 \times 530.6679} = 0.4902 \\
+    \tau_{c,\text{actual}} &= \frac{278{,}941.53}{0.5 \times 1025 \times 7.972608 \times 530.6679} = 0.1286
+\end{align}
+From the Burrill $10\%$ back cavitation curve at $\sigma_{0.7R} = 0.4902$, the maximum allowable loading coefficient is $\tau_{c,\text{max}} = 0.2308$. Since $\tau_{c,\text{actual}} = 0.1286 < 0.2308$, the propeller operates well within the safe cavitation-free margin at $20\text{ kn}$.
+
+\vspace{\baselineskip}\par\noindent Repeating this evaluation across the entire $20\text{--}28\text{ kn}$ speed envelope produces the results summarized in Table~\ref{tab:burrill_cavitation_check}.
+
+\begin{table}[htbp]
+\centering
+\caption{Burrill $10\%$ Back Cavitation Verification Across Speed Range ($20$--$28\text{ kn}$, $D = 4.0\text{ m}$, $A_D = 10.6814\text{ m}^2$)}
+\label{tab:burrill_cavitation_check}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ccccccccccc}
+\toprule
+\textbf{Speed} & \textbf{$V_a$} & \textbf{$n$} & \textbf{$V_{0.7R}^2$} & \textbf{$\sigma_{0.7R}$} & \textbf{$T_{\text{prop}}$} & \textbf{$P/D$} & \textbf{$A_P$} & \textbf{$\tau_{c,\text{actual}}$} & \textbf{$\tau_{c,\text{max}}$ ($10\%$ Limit)} & \textbf{Status} \\
+\textbf{(kn)} & \textbf{(m/s)} & \textbf{(rps)} & \textbf{($\text{m}^2/\text{s}^2$)} &  & \textbf{(kN)} &  & \textbf{($\text{m}^2$)} &  &  &  \\
+\midrule
+20 & 10.1388 & 2.3515 & 530.6679 & 0.4902 & 278.94 & 1.400 & 7.9726 & 0.1286 & 0.2308 & \textbf{PASS} \\
+21 & 10.6458 & 2.4682 & 584.7115 & 0.4449 & 307.03 & 1.400 & 7.9726 & 0.1285 & 0.2232 & \textbf{PASS} \\
+22 & 11.1527 & 2.5941 & 645.0990 & 0.4032 & 342.35 & 1.400 & 7.9726 & 0.1299 & 0.2126 & \textbf{PASS} \\
+23 & 11.6596 & 2.7235 & 709.8730 & 0.3664 & 381.93 & 1.400 & 7.9726 & 0.1317 & 0.2005 & \textbf{PASS} \\
+24 & 12.1666 & 2.8573 & 779.7714 & 0.3336 & 427.03 & 1.400 & 7.9726 & 0.1340 & 0.1879 & \textbf{PASS} \\
+25 & 12.6735 & 3.0072 & 860.3629 & 0.3023 & 486.57 & 1.400 & 7.9726 & 0.1384 & 0.1746 & \textbf{PASS} \\
+26 & 13.1805 & 3.1529 & 942.9297 & 0.2759 & 546.54 & 1.400 & 7.9726 & 0.1419 & 0.1623 & \textbf{PASS} \\
+27 & 13.6874 & 3.3001 & 1030.0293 & 0.2525 & 611.11 & 1.400 & 7.9726 & 0.1452 & 0.1510 & \textbf{PASS} \\
+28 & 14.1944 & 3.6807 & 1249.7732 & 0.2081 & 676.61 & 1.285 & 8.2539 & 0.1280 & 0.1280 & \textbf{PASS} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Conclusion of Cavitation Assessment}
+As demonstrated in Table~\ref{tab:burrill_cavitation_check}, the actual thrust loading coefficient ($\tau_{c,\text{actual}}$) remains strictly below the Burrill $10\%$ back cavitation limit ($\tau_{c,\text{max}}$) at all operating speeds from $20\text{ kn}$ to the maximum sprint speed of $28\text{ kn}$. At $28\text{ kn}$, reducing the pitch ratio of the CPP from $P/D = 1.400$ to $P/D = 1.285$ increases the projection area of the blade to $A_P = 8.2539\text{ m}^2$ and reduces $\tau_{c,\text{actual}}$ to $0.12798$, keeping it safely below the allowable threshold of $0.12801$. Consequently, {the selected Wageningen $C4\text{-}40$ propeller does not exceed the cavitation limits} throughout the operational envelope, confirming freedom from thrust breakdown, blade erosion and excessive cavitation noise.
+
+\section{Propeller Design in Software (MARIN MCD and Rhinoceros 3D)}
+
+\subsection{Hydrodynamic Design and Geometry Generation in MARIN MCD}
+Following the analytical sizing and Burrill cavitation verification, the twin-screw Controllable Pitch Propeller (CPP) was modeled and evaluated using **MARIN MCD** (Maritime Research Institute Netherlands -- Marine Design Software). The software workflow translates the analytical hull--propeller matching parameters into a three-dimensional preliminary propeller geometry through the following sequential steps:
+
+\begin{enumerate}[\alph*)]
+    \item \textbf{Vessel, Operating Condition, and Propeller Series Definition:} \\
+    The principal hull dimensions ($L_{WL} = 112.861\text{ m}$, $B = 16.0\text{ m}$, $T = 5.36\text{ m}$, $C_B = 0.39$), twin-shaft arrangement ($N_p = 2$), and bare-hull resistance schedule ($20\text{--}28\text{ kn}$) are defined alongside the interaction coefficients ($w = 0.0145$, $t = 0.0453$, $\eta_R = 0.985$) and shafting transmission efficiency ($\eta_S = 0.975$). The propeller geometry is initialized using the **Wageningen C4-40** controllable-pitch series with a fixed diameter of $D = 4.0\text{ m}$, four blades ($Z = 4$), and an expanded blade area ratio of $A_E/A_0 = 0.85$.
+
+    \item \textbf{Multi-Speed Performance and Pitch Combinator Analysis:} \\
+    Using the Task~4 optimum-revolution matching routine, MARIN MCD computes the open-water operating points ($J$, $K_T$, $K_Q$, and $\eta_O$), shaft rotational speed ($N$), delivered power ($P_D$), and brake power ($P_B$) across the $20\text{--}28\text{ kn}$ operating envelope. The software verifies that maintaining $P/D = 1.400$ maximizes efficiency across $20\text{--}27\text{ kn}$, while reducing pitch to $P/D = 1.285$ at $28\text{ kn}$ keeps thrust loading within acceptable cavitation limits.
+
+    \item \textbf{Radial Geometry Distribution and Cavitation Envelope Check:} \\
+    Based on the selected pitch-to-diameter ratio and expanded blade area ratio, MARIN MCD generates the radial distributions of chord length ($c/D$), maximum blade thickness ($t/D$), pitch distribution ($P/D$), and blade skew from the hub ($r/R = 0.25$) to the tip ($r/R = 1.0$), confirming that the $10\%$ back-cavitation threshold is not exceeded.
+\end{enumerate}
+
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{mcd_input_performance.png}
+        \caption{MARIN MCD propulsion input and open-water performance matching interface.\cite{marin_mcd_software}}
+        \label{fig:mcd_input_perf}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[b]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{mcd_geometry_output.png}
+        \caption{MARIN MCD radial blade geometry distribution and cavitation check output.\cite{marin_mcd_software}}
+        \label{fig:mcd_geom_out}
+    \end{minipage}
+\end{figure}
+
+\subsection{3D CAD Modeling in Rhinoceros 3D}
+Upon finalizing the offsets of the radial blade and the pitch geometry in MARIN MCD, the definition of the three-dimensional surface of the propeller was exported in standard IGES format (\texttt{NGC \_C4 \_Propeller \_3D.igs}) and imported into Rhinoceros 3D for geometric verification and integration of the stern (Figure~\ref{fig:rhino_propeller_model}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{rhino_propeller_3d.png}
+    \caption{Three-dimensional preliminary model of the four-bladed Wageningen C4-40 controllable-pitch propeller \cite{rhino}.}
+    \label{fig:rhino_propeller_model}
+\end{figure}
+
+\vspace{\baselineskip}\par\noindent As shown in Figure~\ref{fig:rhino_propeller_model}, the Top viewport displays the surface parameterization and the high-skew blade planform of the four-bladed rotor mounted on the cylindrical CPP hub, while the Perspective viewport illustrates the smooth-relief helicoidal blade surfaces\cite{rhino}.
+
+\vspace{\baselineskip}\par\noindent\textbf{Preliminary Design Scope:} It should be noted that the propeller geometry generated in MARIN MCD and modeled in Rhinoceros 3D represents a **preliminary design** baseline. It is intended for preliminary power estimation, shaft layout, and stern aperture clearance verification alongside the main hull model; detailed wake-adapted camber/section tailoring, structural finite-element blade stress analysis, and unsteady viscous CFD cavitation simulations are deferred to the detailed design phase.
+
+
+\section{Engine and Motor Selection}
+
+\subsection{CODAG Propulsion Architecture and Naval Advantages}
+To satisfy the conflicting operational demands of long-range oceanic patrol and high-speed tactical interception ($28\text{ kn}$), a **Combined Diesel and Gas (CODAG)** hybrid propulsion architecture is selected for the Next Generation Corvette. In a CODAG arrangement, two fuel-efficient marine diesel engines serve as the primary cruise movers, while a high-output marine gas turbine provides boost power. Both prime movers feed power simultaneously to the twin propeller shafts through a cross-connect reduction gearbox equipped with synchronous self-shifting clutches (SSS) and controlled pitch propellers (CPPs) (Figure~\ref{fig:codag_schematic}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{codag_schematic.png}
+    \caption{Schematic layout of the twin-shaft CODAG propulsion plant with cross-connect reduction gearbox and controllable-pitch propellers.}
+    \label{fig:codag_schematic}
+\end{figure}
+
+\vspace{\baselineskip}\par\noindent Adopting a CODAG plant provides four decisive operational advantages for a modern naval combatant.
+\begin{enumerate}[\alph*)]
+    \item \textbf{High Power-to-Weight and Compact Machinery Volume:} Combining medium-weight cruise diesels with an aeroderivative gas turbine achieves high sprint power without the excessive weight and hull volume penalty of an all-diesel plant, preserving displacement and deck space for combat payloads and aviation facilities.
+    \item \textbf{Superior Fuel Economy and Endurance at Cruise:} Naval combatants spend roughly $80\text{--}85\%$ of their mission profile at transit and patrol speeds ($14\text{--}20\text{ kn}$). Operating solely on diesel engines avoids the poor part-load specific fuel consumption of a gas turbine.
+    \item \textbf{High Redundancy and Battle Survivability:} Independent prime movers linked via a cross-connect gearbox allow either or both shafts to remain driven if any single engine is disabled by battle damage or scheduled maintenance.
+    \item \textbf{Seamless Load Sharing via Controllable Pitch Propellers:} Because diesel engines exhibit a narrower torque--speed envelope than gas turbines, coupling CODAG with the Wageningen C4-40 CPPs prevents diesel torque overload when the gas turbine clutches in at high speeds.
+\end{enumerate}
+
+\subsection{Selection and Justification of Main Prime Movers}
+From the full-speed powering schedule (Table~\ref{tab:propulsion_full_speed_summary}), the corvette requires a total brake power of $P_B = 8.1338\text{ MW}$ ($9.3539\text{ MW}$ at $15\%$ MCR) at the $20\text{ kn}$ cruising speed, and $P_B = 28.4400\text{ MW}$ ($32.7061\text{ MW}$ at $15\%$ MCR) at the $28\text{ kn}$ maximum sprint speed. Based on these power thresholds, the following prime movers and auxiliary generators are selected:
+
+\begin{enumerate}[\alph*)]
+    \item \textbf{Cruise Diesel Engines $2 \times \text{MTU 20V 8000 M71}$ ($8.20\text{ MW}$ each; $16.40\text{ MW}$ total):} \\
+    Two MTU 20V 8000 M71 sequential-turbocharged marine diesel engines (Figure~\ref{fig:mtu_diesel_engine}) are selected for cruise propulsion. Their combined rated output of $16.40\text{ MW}$ comfortably exceeds the $9.35\text{ MW}$ MCR demand at $20\text{ kn}$, allowing the engines to operate near their optimal specific fuel consumption point ($\approx 195\text{ g/kWh}$) while supporting double-resilient acoustic rafts to minimize structure-borne underwater radiated noise (URN).
+
+    \item \textbf{Boost Gas Turbine $1 \times \text{GE LM2500}$ ($22.07\text{ MW}$):} \\
+    One General Electric LM2500 aeroderivative marine gas turbine is selected as the central boost unit. When combined with both cruise diesels in CODAG operation, the total installed propulsion power reaches $38.47\text{ MW}$, providing a $17.6\%$ power margin over the $32.71\text{ MW}$ sprint MCR requirement at $28\text{ kn}$. Furthermore, the GE LM2500 offers rapid cold-start response, compact acoustic enclosure packaging with infrared (IR) exhaust suppression, and established indigenous assembly and lifecycle support.
+
+    \item \textbf{Ship Service Diesel Generators $3 \times \text{Caterpillar 3512C}$ ($1.70\text{ MW}$ each; $5.10\text{ MW}$ total):} \\
+    Three Caterpillar 3512C marine generator sets provide $5.10\text{ MW}$ of electrical generation capacity to power hotel services, radar/combat suites, and the electric loitering motors during silent anti-submarine warfare (ASW) operations.
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.72\textwidth]{CHAPTER 5/mtu_diesel_engine.jpg}
+    \caption{Representative high-speed V20 marine diesel engines selected for cruise propulsion.\cite{maritimeprofessional2012mtu8000}}
+    \label{fig:mtu_diesel_engine}
+\end{figure}
+
+\subsection{Operational Modes of the Propulsion Plant}
+The CODAG--electric hybrid machinery plant operates across three distinct tactical speed regimes:
+
+\begin{enumerate}[\alph*)]
+    \item \textbf{Mode 1 Silent Electric / ASW Loiter Mode ($0\text{--}12\text{ kn}$):} \\
+    Both main diesel engines and the gas turbine are shut down and mechanically declutched from the main reduction gearbox. Electric power from the acoustically isolated Caterpillar 3512C diesel generators drives the shaft-mounted electric motors directly. Eliminating main engine and reduction gear meshing noise minimizes the vessel's acoustic signature during towed-array sonar and anti-submarine patrol operations.
+
+    \item \textbf{Mode 2 Diesel Cruise Mode ($12\text{--}21\text{ kn}$):} \\
+    The two MTU 20V 8000 M71 diesel engines engage the twin propeller shafts through the reduction gearbox ($16.40\text{ MW}$ available power), while the gas turbine remains declutched. At the $20\text{ kn}$ design cruising speed ($P_B = 8.1338\text{ MW}$, $P/D = 1.400$), the diesels operate at approximately $50\%$ rated load, delivering maximum fuel endurance and range.
+
+    \item \textbf{Mode 3 CODAG Boost / Sprint Mode ($21\text{--}28\text{ kn}$):} \\
+    For high-speed tactical interception, the GE LM2500 gas turbine starts, synchronizes via the cross-connect gearbox clutches, and combines its $22.07\text{ MW}$ output with the $16.40\text{ MW}$ from both MTU diesel engines ($38.47\text{ MW}$ total installed power). To absorb the elevated thrust load at $28\text{ kn}$ ($P_B = 28.4400\text{ MW}$) without exceeding engine torque limits or cavitation thresholds, the CPP pitch ratio adjusts smoothly from $P/D = 1.400$ to $P/D = 1.285$.
+\end{enumerate}
+
+\subsection{Electric Propulsion Motor Selection and Justification}
+To enable silent electric loitering (Mode~1) as well as power take-off (PTO) shaft generation during diesel cruise, two shaft-mounted $2.5\text{ MW}$ Permanent Magnet Synchronous Motors (PMSM) (total $5.0\text{ MW}$, one per shaft) are integrated inline on the main propulsion shafting forward of the stern tube (Figure~\ref{fig:pmsm_shaft_motor}).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.78\textwidth]{CHAPTER 5/pmsm_shaft_motor.jpg}
+    \caption{Inline shaft-mounted Permanent Magnet Synchronous Motor (PMSM) arrangement for silent electric propulsion.\cite{berg_direct_drive_electric}}
+    \label{fig:pmsm_shaft_motor}
+\end{figure}
+
+\vspace{\baselineskip}\par\noindent The Permanent Magnet Synchronous Motor (PMSM) topology is selected over conventional induction or DC motors for the following reasons:
+\begin{enumerate}[\alph*)]
+    \item \textbf{Ultra-Low Acoustic and Vibration Signature:} Direct inline shaft coupling eliminates auxiliary reduction gears, while sinusoidal stator excitation minimizes torque ripple and electromagnetic noise during silent ASW operations.
+    \item \textbf{Superior Power Density and Compact Axial Length:} High-energy permanent magnets eliminate rotor copper losses and allow a smaller outer frame diameter, fitting within the narrow aft hull lines of the twin-screw stern without lengthening the machinery space.
+    \item \textbf{High Part-Load Efficiency and Instant Torque:} PMSMs maintain efficiencies exceeding $95\%$ at low loitering shaft speeds ($50\text{--}90\text{ rpm}$) and deliver full rated torque from zero speed, improving low-speed maneuverability and station-keeping.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of Selected Machinery Plant and Operating Modes for the Next Generation Corvette}
+\label{tab:machinery_plant_summary}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccc}
+\toprule
+\textbf{System / Mode} & \textbf{Selected Equipment / Configuration} & \textbf{Unit Rating} & \textbf{Total Power} & \textbf{Speed Regime / Role} \\
+\midrule
+Cruise Prime Movers & $2 \times \text{MTU 20V 8000 M71}$ Diesel Engines & $8.20\text{ MW}$ & $16.40\text{ MW}$ & $12\text{--}21\text{ kn}$ (Diesel Cruise) \\
+Boost Prime Mover & $1 \times \text{GE LM2500}$ Marine Gas Turbine & $22.07\text{ MW}$ & $22.07\text{ MW}$ & $21\text{--}28\text{ kn}$ (Combined CODAG) \\
+Total CODAG Plant & $2 \times \text{MTU Diesels} + 1 \times \text{GE LM2500}$ & -- & $38.47\text{ MW}$ & Sprint ($28.44\text{ MW}$ $P_B$ / $32.71\text{ MW}$ MCR) \\
+Loiter Electric Motors & $2 \times \text{Shaft-Mounted PMSM}$ (PTI/PTO) & $2.50\text{ MW}$ & $5.00\text{ MW}$ & $0\text{--}12\text{ kn}$ (Silent ASW Loiter) \\
+Auxiliary Generators & $3 \times \text{Caterpillar 3512C}$ Diesel Gensets & $1.70\text{ MW}$ & $5.10\text{ MW}$ & Ship Service \& Silent Electric Drive \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Conclusion}
+
+This chapter established an integrated propulsion, propeller design, and machinery selection baseline for the Next Generation Corvette across its $20\text{--}28\text{ kn}$ operational speed envelope. Evaluating competing propulsor concepts against naval stealth, hydrodynamic efficiency, and multi-regime mission requirements led to the selection of a twin-screw bladed propulsion system fitted with four-bladed **Wageningen C4-40 Controllable Pitch Propellers (CPPs) ($D = 4.0\text{ m}$, $Z = 4$, and $A_E/A_0 = 0.85$).
+
+\vspace{\baselineskip}\par\noindent Applying Design Task~4 (Optimum Revolution Rate) to the hull resistance and interaction parameters ($w = 0.0145$, $t = 0.0453$, $\eta_H = 0.9687$) yielded an optimal pitch-to-diameter ratio of $P/D = 1.400$ at $20\text{ kn}$, achieving an open-water efficiency of $\eta_O = 0.7132$ at $141.09\text{ rpm}$ with a total brake power demand of $8.13\text{ MW}$ ($9.35\text{ MW}$ at $15\%$ MCR). At the maximum sprint speed of $28\text{ kn}$, adjusting the CPP pitch setting to $P/D = 1.285$ accommodates the increased thrust load at $220.84\text{ rpm}$, requiring $28.44\text{ MW}$ total brake power ($32.71\text{ MW}$ at $15\%$ MCR). Subsequent evaluation on the Burrill cavitation diagram confirmed that the actual thrust loading coefficient ($\tau_{c,\text{actual}}$) remains strictly within the $10\%$ back-cavitation boundary throughout the speed range, ensuring freedom from thrust breakdown, blade erosion, and excessive radiated noise. The finalized radial offsets were processed in MARIN MCD and exported to Rhinoceros 3D to produce a preliminary three-dimensional propeller model for stern integration.
+
+\vspace{\baselineskip}\par\noindent To satisfy these power demands across all tactical profiles, a CODAG--electric hybrid machinery plant** was configured, combining two MTU 20V 8000 M71 cruise diesel engines ($16.40\text{ MW}$ total), one GE LM2500 boost gas turbine ($22.07\text{ MW}$, giving $38.47\text{ MW}$ combined CODAG output), two shaft-mounted $2.5\text{ MW}$ Permanent Magnet Synchronous Motors ($5.00\text{ MW}$ total) for silent anti-submarine loitering, and three Caterpillar 3512C auxiliary generators ($5.10\text{ MW}$ total). Together, the matched propeller and CODAG electric plant provide high cruising endurance, ultra-quiet low-speed patrol capability, and decisive high-speed sprint performance for the vessel.
+
+\section{Scope for Next Chapter : Capacity Calculations}
+In the capacity calculations chapter, the internal tankage and stowage volumes required to sustain the Next Generation Corvette across its autonomous patrol endurance are determined and verified against the available hull envelope. Using the finalized main dimensions, complement size and CODAG--electric machinery plant parameters, the capacity assessment encompasses the following core activities:
+
+\begin{enumerate}[\alph*)]
+    \item \textbf{Propulsion and Auxiliary Fuel Oil Estimation:} \\
+    Determining the required Marine Gas Oil (MGO) storage capacity across cruising, high-speed CODAG sprint, and silent electric loitering regimes, including ship-service electrical generation and reserve margins.
+
+    \item \textbf{Aviation Fuel (JP-5) Tankage:} \\
+    Allocating dedicated, safety-isolated aviation fuel tanks to support embarked multi-role naval helicopter flight hours and refueling operations.
+
+    \item \textbf{Lubricating and Hydraulic Oil Storage:} \\
+    Estimating clean storage, sump, and dirty-oil tank volumes required to service the cruise diesel engines, boost gas turbine, cross-connect reduction gearbox, and controllable-pitch propeller hub hydraulics.
+
+    \item \textbf{Fresh Water Storage and Desalination Buffer:} \\
+    Sizing potable and technical fresh water tanks based on crew complement, daily per-capita consumption rates, and onboard reverse-osmosis desalination capacity.
+
+    \item \textbf{Provisions, Ammunition Magazines, and Dry Stores:} \\
+    Allocating refrigerated cold rooms, dry victualling stores, spare-part lockers, and protected magazine spaces for naval gun ammunition, missiles, and countermeasures.
+
+    \item \textbf{Ballast and Environmental Holding Tanks:} \\
+    Sizing seawater trim and compensating ballast tanks to preserve vessel trim and stability as consumables are expended, alongside sewage (black/grey water) and oily bilge holding tanks.
+
+    \item \textbf{Compartment Allocation and Net Volume Verification:} \\
+    Assigning all tanks to specific watertight frame intervals within the hull, applying structural framing deductions to convert moulded hull volumes into net usable capacities, and establishing the full-load consumable weights and centers of gravity for intact and damage stability analysis.
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering
+
+    \begin{minipage}{0.3\textwidth}
+        \centering
+        \includegraphics[width=\linewidth]{FINAL QR.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}{0.68\textwidth}
+        \raggedright
+        \textit{Scan the QR code to access the digital copy of this chapter,
+        together with the LaTeX code, Excel calculations and reference bib.tex}.
+    \end{minipage}
+
+\end{figure}
 
 
 
